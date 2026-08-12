@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#f7f5f0"/><stop offset="1" stop-color="#f5f2ec"/>
+</linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="900" fill="url(#sky)"/><rect width="1200" height="900" fill="#f5f2ec"/><rect y="612" width="1200" height="288" fill="#d7cfbe"/><rect y="612" width="1200" height="2" fill="#000" opacity=".04"/><rect y="646" width="1200" height="2" fill="#000" opacity=".04"/><rect y="680" width="1200" height="2" fill="#000" opacity=".04"/><rect y="714" width="1200" height="2" fill="#000" opacity=".04"/><rect y="748" width="1200" height="2" fill="#000" opacity=".04"/><rect y="782" width="1200" height="2" fill="#000" opacity=".04"/><rect y="816" width="1200" height="2" fill="#000" opacity=".04"/><rect y="850" width="1200" height="2" fill="#000" opacity=".04"/><rect y="884" width="1200" height="2" fill="#000" opacity=".04"/><rect x="620" y="120" width="470" height="440" fill="#2f4739"/><rect x="620" y="120" width="470" height="440" fill="url(#glass)"/><rect x="853" y="120" width="8" height="440" fill="#f5f2ec"/><rect x="620" y="120" width="470" height="440" fill="none" stroke="#b4653b" stroke-width="10"/><rect x="150" y="470" width="380" height="120" rx="16" fill="#b4653b" opacity=".8"/><rect x="150" y="420" width="380" height="70" rx="14" fill="#b4653b" opacity=".6"/><rect x="230" y="620" width="240" height="14" rx="7" fill="#b4653b" opacity=".5"/><rect x="250" y="634" width="10" height="60" fill="#b4653b" opacity=".4"/><rect x="440" y="634" width="10" height="60" fill="#b4653b" opacity=".4"/><rect x="380" y="0" width="4" height="180" fill="#b4653b" opacity=".4"/><path d="M330 180 h108 l28 52 h-164 z" fill="#b4653b" opacity=".7"/><text x="1160" y="864" text-anchor="end" font-family="system-ui,sans-serif" font-size="26" font-weight="600" fill="#1b1a17" opacity=".38">NEST6</text></svg>

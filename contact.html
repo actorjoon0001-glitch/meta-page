@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상담 신청 — MODUHAUS</title>
+<meta name="description" content="토지 주소와 희망 예산만 알려주시면 설치 가능 여부와 예상 총액을 영업일 1일 내로 회신드립니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b4653b'/><rect x='8' y='10' width='16' height='4' fill='white'/><rect x='8' y='18' width='16' height='4' fill='white'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"></span><span data-site="brand">MODUHAUS</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="index.html">홈</a></li>
+        <li><a class="nav__link" href="models.html">모델</a></li>
+        <li><a class="nav__link" href="estimate.html">견적 계산</a></li>
+        <li><a class="nav__link" href="process.html">시공 절차</a></li>
+        <li><a class="nav__link" href="about.html">회사 소개</a></li>
+        <li><a class="nav__link" href="contact.html">상담 신청</a></li>
+      </ul>
+      <a class="btn btn--primary btn--sm" href="contact.html">무료 상담</a>
+    </nav>
+    <div class="header__cta">
+      <a class="btn btn--ghost btn--sm" href="tel:1600-0000" data-site="phone">1600-0000</a>
+      <a class="btn btn--primary btn--sm" href="contact.html">무료 상담</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <ol><li><a href="index.html">홈</a></li><li>상담 신청</li></ol>
+      </nav>
+      <h1 class="h2">무료 상담 신청</h1>
+      <p class="lead" style="margin-top:12px;max-width:62ch">
+        영업일 기준 1일 내에 담당 매니저가 연락드립니다.
+        토지 주소를 함께 적어 주시면 첫 통화에서 설치 가능 여부까지 안내해 드릴 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap estimator">
+
+      <div class="est-panel">
+        <div class="form-status" id="form-status" role="status"></div>
+
+        <form class="form" id="contact-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">이름<span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="name" name="name" autocomplete="name" required>
+              <p class="error-text" id="err-name"></p>
+            </div>
+            <div class="field">
+              <label for="phone">연락처<span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="tel" id="phone" name="phone" placeholder="010-0000-0000" autocomplete="tel" required>
+              <p class="error-text" id="err-phone"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">이메일</label>
+            <input class="input" type="email" id="email" name="email" autocomplete="email" placeholder="견적서를 받으실 주소">
+            <p class="error-text" id="err-email"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="purpose">문의 유형</label>
+              <select class="select" id="purpose" name="purpose">
+                <option value="주거용">주거용 (실거주)</option>
+                <option value="세컨하우스">세컨하우스 · 주말주택</option>
+                <option value="스테이">스테이 · 펜션 운영</option>
+                <option value="상업용">상업용 (카페·사무실 등)</option>
+                <option value="쇼룸방문">쇼룸 방문 예약</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="model">관심 모델</label>
+              <select class="select" id="model" name="model">
+                <option value="">아직 정하지 않음</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="site">부지 위치</label>
+              <input class="input" type="text" id="site" name="site" placeholder="예: 경기 양평군 서종면">
+              <p class="hint">번지까지 적어 주시면 더 정확히 검토할 수 있습니다.</p>
+            </div>
+            <div class="field">
+              <label for="schedule">희망 시기</label>
+              <select class="select" id="schedule" name="schedule">
+                <option value="3개월 이내">3개월 이내</option>
+                <option value="6개월 이내">6개월 이내</option>
+                <option value="1년 이내">1년 이내</option>
+                <option value="미정">아직 미정 · 정보만 받고 싶음</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="budget">예산 범위</label>
+            <select class="select" id="budget" name="budget">
+              <option value="">선택 안 함</option>
+              <option value="5천만원 이하">5,000만원 이하</option>
+              <option value="5천만~1억원">5,000만 ~ 1억원</option>
+              <option value="1억~2억원">1억 ~ 2억원</option>
+              <option value="2억원 이상">2억원 이상</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">문의 내용</label>
+            <textarea class="textarea" id="message" name="message" placeholder="원하시는 크기, 방 개수, 부지 상태(진입로·전기·상수도) 등 알고 계신 정보를 적어 주세요."></textarea>
+          </div>
+
+          <div class="field">
+            <label class="check">
+              <input type="checkbox" id="agree" name="agree" required>
+              <span>
+                <span class="check__label">개인정보 수집 및 이용 동의<span class="req" aria-hidden="true">*</span></span>
+                <span class="check__meta">상담 회신 목적으로만 사용하며, 목적 달성 후 지체 없이 파기합니다.</span>
+              </span>
+            </label>
+            <p class="error-text" id="err-agree"></p>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit" id="submit-btn">상담 신청하기</button>
+            <a class="btn btn--ghost" href="tel:1600-0000" data-site="phone">전화로 문의</a>
+          </div>
+
+          <p class="form-note">
+            <strong>개발자 안내</strong> — 현재 이 폼은 백엔드가 연결되어 있지 않습니다.
+            <code>assets/js/contact.js</code> 상단의 <code>FORM_ENDPOINT</code> 에
+            Formspree·Google Apps Script·자체 API 주소를 넣으면 실제 전송이 활성화됩니다.
+            비워 두면 메일 앱으로 내용을 전달하는 방식으로 동작합니다.
+          </p>
+        </form>
+      </div>
+
+      <aside class="summary">
+        <h3>바로 연락드립니다</h3>
+        <p class="xsmall" style="color:rgba(255,255,255,.6)">평일 접수 건은 당일, 주말 접수 건은 다음 영업일에 회신합니다.</p>
+        <div class="summary__lines">
+          <div class="summary__line"><span>대표번호</span><span><a href="tel:1600-0000" data-site="phone" style="color:#fff">1600-0000</a></span></div>
+          <div class="summary__line"><span>이메일</span><span><a href="mailto:hello@moduhaus.example" data-site="email" style="color:#fff;font-size:13px">hello@moduhaus.example</a></span></div>
+          <div class="summary__line"><span>상담 시간</span><span style="font-size:13px" data-site="hours">평일 09:00–18:00</span></div>
+        </div>
+
+        <div id="quote-carry" hidden>
+          <h3 style="margin-top:22px">전달된 견적</h3>
+          <div class="summary__lines" id="quote-carry-lines"></div>
+        </div>
+
+        <p class="summary__note">
+          상담 시 <strong style="color:#fff">토지 주소</strong>가 있으면
+          용도지역·진입로·인입 조건까지 한 번에 확인해 드릴 수 있습니다.
+        </p>
+        <a class="btn btn--outline-light btn--block" href="estimate.html">견적부터 계산해 보기</a>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"></span><span data-site="brand">MODUHAUS</span></a>
+        <p data-site="tagline">공장에서 짓고, 현장에서 완성하는 집</p>
+        <p style="margin-top:14px"><a href="tel:1600-0000" data-site="phone">1600-0000</a> · <a href="mailto:hello@moduhaus.example" data-site="email">hello@moduhaus.example</a></p>
+      </div>
+      <div>
+        <h4>모델</h4>
+        <ul class="footer__links">
+          <li><a href="models.html?type=studio">스튜디오</a></li>
+          <li><a href="models.html?type=small">소형주택</a></li>
+          <li><a href="models.html?type=family">가족형</a></li>
+          <li><a href="models.html?type=commercial">상업용</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul class="footer__links">
+          <li><a href="process.html">시공 절차</a></li>
+          <li><a href="process.html#faq">자주 묻는 질문</a></li>
+          <li><a href="estimate.html">견적 계산기</a></li>
+          <li><a href="about.html">회사 소개</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>상담</h4>
+        <ul class="footer__links">
+          <li><a href="contact.html">상담 신청</a></li>
+          <li><a href="about.html#showroom">쇼룸 방문 예약</a></li>
+          <li><span data-site="hours">평일 09:00 – 18:00</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__legal">
+        <span data-site="brandKo">모두하우스</span> · 대표 <span data-site="ceo">대표자명</span> · 사업자등록번호 <span data-site="bizNo">000-00-00000</span><br>
+        <span data-site="address">경기도 김포시 모듈로 123</span><br>
+        본 사이트의 가격과 사양은 예시이며 실제 계약 조건과 다를 수 있습니다.
+      </p>
+      <p>© <span data-year></span> <span data-site="brand">MODUHAUS</span>. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/contact.js"></script>
+</body>
+</html>

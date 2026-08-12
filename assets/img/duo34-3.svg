@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#f7f5f0"/><stop offset="1" stop-color="#efece5"/>
+</linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="900" fill="url(#sky)"/><rect width="1200" height="900" fill="#faf8f4"/><rect x="180" y="150" width="840" height="600" fill="#fff" stroke="#6d6455" stroke-width="14"/><rect x="180" y="480" width="437" height="12" fill="#6d6455"/><rect x="617" y="150" width="12" height="600" fill="#6d6455"/><rect x="617" y="450" width="403" height="12" fill="#6d6455"/><rect x="220" y="190" width="180" height="120" fill="#6d6455" opacity=".16"/><rect x="220" y="550" width="150" height="110" fill="#6d6455" opacity=".16"/><rect x="760" y="210" width="200" height="140" fill="#6d6455" opacity=".16"/><rect x="440" y="143" width="180" height="14" fill="#2c3a34"/><rect x="700" y="143" width="180" height="14" fill="#2c3a34"/><line x1="180" y1="810" x2="1020" y2="810" stroke="#6d6455" stroke-width="3" opacity=".5"/><text x="600.0" y="846" text-anchor="middle" font-family="system-ui,sans-serif" font-size="30" fill="#6d6455" opacity=".65">FLOOR PLAN</text><text x="1160" y="864" text-anchor="end" font-family="system-ui,sans-serif" font-size="26" font-weight="600" fill="#6d6455" opacity=".38">DUO34</text></svg>

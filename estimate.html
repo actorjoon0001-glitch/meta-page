@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>견적 계산기 — MODUHAUS</title>
+<meta name="description" content="모델, 옵션, 기초공사, 운송 권역을 선택하면 예상 총액을 즉시 계산합니다. 부가세 포함 금액까지 3분이면 확인할 수 있습니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b4653b'/><rect x='8' y='10' width='16' height='4' fill='white'/><rect x='8' y='18' width='16' height='4' fill='white'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"></span><span data-site="brand">MODUHAUS</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="index.html">홈</a></li>
+        <li><a class="nav__link" href="models.html">모델</a></li>
+        <li><a class="nav__link" href="estimate.html">견적 계산</a></li>
+        <li><a class="nav__link" href="process.html">시공 절차</a></li>
+        <li><a class="nav__link" href="about.html">회사 소개</a></li>
+        <li><a class="nav__link" href="contact.html">상담 신청</a></li>
+      </ul>
+      <a class="btn btn--primary btn--sm" href="contact.html">무료 상담</a>
+    </nav>
+    <div class="header__cta">
+      <a class="btn btn--ghost btn--sm" href="tel:1600-0000" data-site="phone">1600-0000</a>
+      <a class="btn btn--primary btn--sm" href="contact.html">무료 상담</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <ol><li><a href="index.html">홈</a></li><li>견적 계산</li></ol>
+      </nav>
+      <h1 class="h2">3분 견적 계산기</h1>
+      <p class="lead" style="margin-top:12px;max-width:62ch">
+        모델과 옵션을 고르면 부가세까지 포함한 예상 총액이 바로 계산됩니다.
+        실제 계약 금액은 부지 실측과 인허가 조건 확인 후 확정됩니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap estimator">
+
+      <form class="est-panel" id="est-form">
+        <!-- 1. 모델 -->
+        <div class="est-block">
+          <h2 class="est-block__title">1. 모델 선택</h2>
+          <p class="est-block__desc">본체 제작비 기준 금액입니다.</p>
+          <div class="model-picker" id="model-picker" role="group" aria-label="모델 선택"></div>
+        </div>
+
+        <!-- 2. 옵션 -->
+        <div class="est-block">
+          <h2 class="est-block__title">2. 선택 옵션</h2>
+          <p class="est-block__desc">필요한 항목만 체크하세요. 언제든 다시 조정할 수 있습니다.</p>
+          <div class="check-grid" id="option-list"></div>
+        </div>
+
+        <!-- 3. 기초 -->
+        <div class="est-block">
+          <h2 class="est-block__title">3. 기초공사</h2>
+          <p class="est-block__desc">지반 상태를 모르시면 <strong>독립기초</strong>를 기준으로 두고 상담 시 확정하세요.</p>
+          <div class="field">
+            <label class="sr-only" for="foundation">기초공사 유형</label>
+            <select class="select" id="foundation"></select>
+          </div>
+        </div>
+
+        <!-- 4. 운송 -->
+        <div class="est-block">
+          <h2 class="est-block__title">4. 설치 지역</h2>
+          <p class="est-block__desc">트레일러 운송과 크레인 임대 비용이 모듈 개수에 비례해 산정됩니다.</p>
+          <div class="field">
+            <label class="sr-only" for="region">설치 지역</label>
+            <select class="select" id="region"></select>
+          </div>
+        </div>
+
+        <!-- 5. 부대공사 -->
+        <div class="est-block">
+          <h2 class="est-block__title">5. 부대 항목</h2>
+          <p class="est-block__desc">이미 완료된 항목은 체크를 해제하세요.</p>
+          <div class="check-grid">
+            <label class="check">
+              <input type="checkbox" id="opt-utility" checked>
+              <span><span class="check__label">상하수도·전기 인입</span><span class="check__meta">정화조 포함 · 850만원</span></span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="opt-permit" checked>
+              <span><span class="check__label">인허가 대행</span><span class="check__meta">건축신고/허가 도서 · 420만원</span></span>
+            </label>
+          </div>
+        </div>
+      </form>
+
+      <!-- 결과 -->
+      <aside class="summary" id="summary" aria-live="polite">
+        <h3>예상 견적</h3>
+        <p class="xsmall" style="color:rgba(255,255,255,.55)" id="summary-model">모델을 선택해 주세요</p>
+        <div class="summary__lines" id="summary-lines"></div>
+        <div class="summary__total">
+          <span>총액 (VAT 포함)</span>
+          <b id="summary-total">—</b>
+        </div>
+        <p class="summary__note" id="summary-note"></p>
+        <a class="btn btn--light btn--block" id="summary-cta" href="contact.html">이 견적으로 상담 신청</a>
+        <button class="btn btn--outline-light btn--block" type="button" id="print-btn" style="margin-top:10px">견적 인쇄 / PDF 저장</button>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="note-box">
+        <strong>계산에 포함되지 않은 항목이 있습니다.</strong><br>
+        토목·성토·옹벽 등 대지 조성 공사, 진입로 개설, 조경, 담장, 가구·가전(옵션 미선택 시),
+        지자체별 부담금(농지전용·개발행위 등)은 부지 조건에 따라 크게 달라져 별도로 산정합니다.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"></span><span data-site="brand">MODUHAUS</span></a>
+        <p data-site="tagline">공장에서 짓고, 현장에서 완성하는 집</p>
+        <p style="margin-top:14px"><a href="tel:1600-0000" data-site="phone">1600-0000</a> · <a href="mailto:hello@moduhaus.example" data-site="email">hello@moduhaus.example</a></p>
+      </div>
+      <div>
+        <h4>모델</h4>
+        <ul class="footer__links">
+          <li><a href="models.html?type=studio">스튜디오</a></li>
+          <li><a href="models.html?type=small">소형주택</a></li>
+          <li><a href="models.html?type=family">가족형</a></li>
+          <li><a href="models.html?type=commercial">상업용</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul class="footer__links">
+          <li><a href="process.html">시공 절차</a></li>
+          <li><a href="process.html#faq">자주 묻는 질문</a></li>
+          <li><a href="estimate.html">견적 계산기</a></li>
+          <li><a href="about.html">회사 소개</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>상담</h4>
+        <ul class="footer__links">
+          <li><a href="contact.html">상담 신청</a></li>
+          <li><a href="about.html#showroom">쇼룸 방문 예약</a></li>
+          <li><span data-site="hours">평일 09:00 – 18:00</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__legal">
+        <span data-site="brandKo">모두하우스</span> · 대표 <span data-site="ceo">대표자명</span> · 사업자등록번호 <span data-site="bizNo">000-00-00000</span><br>
+        <span data-site="address">경기도 김포시 모듈로 123</span><br>
+        본 사이트의 가격과 사양은 예시이며 실제 계약 조건과 다를 수 있습니다.
+      </p>
+      <p>© <span data-year></span> <span data-site="brand">MODUHAUS</span>. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/estimate.js"></script>
+</body>
+</html>

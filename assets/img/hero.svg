@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#e9e3d8"/><stop offset="1" stop-color="#d5cdbb"/>
+</linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="900" fill="url(#sky)"/><rect y="648" width="1200" height="252" fill="#d5cdbb"/><rect y="648" width="1200" height="4" fill="#000" opacity=".06"/><circle cx="140" cy="568" r="70" fill="#b4653b" opacity=".13"/><rect x="136" y="568" width="8" height="82" fill="#b4653b" opacity=".18"/><circle cx="1060" cy="584" r="54" fill="#b4653b" opacity=".13"/><rect x="1056" y="584" width="8" height="66" fill="#b4653b" opacity=".18"/><circle cx="990" cy="600" r="38" fill="#b4653b" opacity=".13"/><rect x="986" y="600" width="8" height="50" fill="#b4653b" opacity=".18"/><rect x="150" y="398" width="900" height="250" fill="#faf8f3"/><rect x="126" y="376" width="948" height="22" fill="#b4653b"/><rect x="150" y="398" width="900" height="250" fill="#000" opacity=".03"/><rect x="190" y="444" width="378" height="150" fill="#2f4739"/><rect x="190" y="444" width="378" height="150" fill="url(#glass)"/><rect x="379" y="444" width="6" height="150" fill="#faf8f3" opacity=".8"/><rect x="860" y="488" width="86" height="160" fill="#b4653b" opacity=".85"/><rect x="90" y="648" width="1020" height="16" fill="#b4653b" opacity=".35"/><text x="1160" y="864" text-anchor="end" font-family="system-ui,sans-serif" font-size="26" font-weight="600" fill="#1b1a17" opacity=".38">MODUHAUS</text></svg>

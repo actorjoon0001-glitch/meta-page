@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모델 전체보기 — MODUHAUS</title>
+<meta name="description" content="6평 스튜디오부터 34평 듀플렉스, 상업용 모듈까지 8개 표준 모델. 평형·가격·용도로 필터링해 비교해 보세요.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b4653b'/><rect x='8' y='10' width='16' height='4' fill='white'/><rect x='8' y='18' width='16' height='4' fill='white'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"></span><span data-site="brand">MODUHAUS</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="index.html">홈</a></li>
+        <li><a class="nav__link" href="models.html">모델</a></li>
+        <li><a class="nav__link" href="estimate.html">견적 계산</a></li>
+        <li><a class="nav__link" href="process.html">시공 절차</a></li>
+        <li><a class="nav__link" href="about.html">회사 소개</a></li>
+        <li><a class="nav__link" href="contact.html">상담 신청</a></li>
+      </ul>
+      <a class="btn btn--primary btn--sm" href="contact.html">무료 상담</a>
+    </nav>
+    <div class="header__cta">
+      <a class="btn btn--ghost btn--sm" href="tel:1600-0000" data-site="phone">1600-0000</a>
+      <a class="btn btn--primary btn--sm" href="contact.html">무료 상담</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <ol>
+          <li><a href="index.html">홈</a></li>
+          <li>모델</li>
+        </ol>
+      </nav>
+      <h1 class="h2">표준 모델 8종</h1>
+      <p class="lead" style="margin-top:12px;max-width:60ch">
+        모든 모델은 도면 변경 없이 바로 제작 가능한 검증된 사양입니다.
+        창호 위치, 마감재, 내부 칸막이는 추가 비용 없이 조정할 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+
+      <form class="filters" id="filters" aria-label="모델 필터">
+        <div class="field">
+          <label for="f-type">용도</label>
+          <select class="select" id="f-type" name="type">
+            <option value="">전체</option>
+            <option value="studio">스튜디오</option>
+            <option value="oneroom">원룸형</option>
+            <option value="small">소형주택</option>
+            <option value="loft">복층형</option>
+            <option value="family">가족형</option>
+            <option value="duplex">듀플렉스</option>
+            <option value="commercial">상업용</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-size">평형</label>
+          <select class="select" id="f-size" name="size">
+            <option value="">전체</option>
+            <option value="0-10">10평 이하</option>
+            <option value="10-20">10~20평</option>
+            <option value="20-30">20~30평</option>
+            <option value="30-999">30평 이상</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-price">예산</label>
+          <select class="select" id="f-price" name="price">
+            <option value="">전체</option>
+            <option value="0-5000">5,000만원 이하</option>
+            <option value="5000-10000">5,000만 ~ 1억원</option>
+            <option value="10000-20000">1억 ~ 2억원</option>
+            <option value="20000-999999">2억원 이상</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-sort">정렬</label>
+          <select class="select" id="f-sort" name="sort">
+            <option value="popular">인기순</option>
+            <option value="price-asc">가격 낮은순</option>
+            <option value="price-desc">가격 높은순</option>
+            <option value="size-asc">면적 작은순</option>
+            <option value="size-desc">면적 큰순</option>
+          </select>
+        </div>
+        <div class="filters__reset">
+          <button class="btn btn--ghost btn--sm" type="reset" id="f-reset">초기화</button>
+        </div>
+      </form>
+
+      <p class="result-count" id="result-count" role="status"></p>
+      <div class="grid grid-3" id="model-list"></div>
+
+      <div class="note-box" style="margin-top:44px">
+        표기 가격은 <strong>본체 제작비 기준</strong>이며 기초공사·운송·인입·인허가·부가세는 별도입니다.
+        총액이 궁금하시면 <a href="estimate.html" class="link-arrow">견적 계산기</a>에서 3분 만에 확인해 보세요.
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 class="h2">원하는 크기가 없나요?</h2>
+          <p>표준 모델을 조합하거나 도면부터 새로 설계하는 맞춤 제작도 가능합니다. 필요한 용도와 예산을 알려주세요.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--light" href="contact.html">맞춤 제작 문의</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"></span><span data-site="brand">MODUHAUS</span></a>
+        <p data-site="tagline">공장에서 짓고, 현장에서 완성하는 집</p>
+        <p style="margin-top:14px"><a href="tel:1600-0000" data-site="phone">1600-0000</a> · <a href="mailto:hello@moduhaus.example" data-site="email">hello@moduhaus.example</a></p>
+      </div>
+      <div>
+        <h4>모델</h4>
+        <ul class="footer__links">
+          <li><a href="models.html?type=studio">스튜디오</a></li>
+          <li><a href="models.html?type=small">소형주택</a></li>
+          <li><a href="models.html?type=family">가족형</a></li>
+          <li><a href="models.html?type=commercial">상업용</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul class="footer__links">
+          <li><a href="process.html">시공 절차</a></li>
+          <li><a href="process.html#faq">자주 묻는 질문</a></li>
+          <li><a href="estimate.html">견적 계산기</a></li>
+          <li><a href="about.html">회사 소개</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>상담</h4>
+        <ul class="footer__links">
+          <li><a href="contact.html">상담 신청</a></li>
+          <li><a href="about.html#showroom">쇼룸 방문 예약</a></li>
+          <li><span data-site="hours">평일 09:00 – 18:00</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__legal">
+        <span data-site="brandKo">모두하우스</span> · 대표 <span data-site="ceo">대표자명</span> · 사업자등록번호 <span data-site="bizNo">000-00-00000</span><br>
+        <span data-site="address">경기도 김포시 모듈로 123</span><br>
+        본 사이트의 가격과 사양은 예시이며 실제 계약 조건과 다를 수 있습니다.
+      </p>
+      <p>© <span data-year></span> <span data-site="brand">MODUHAUS</span>. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/models.js"></script>
+</body>
+</html>
