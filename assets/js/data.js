@@ -72,7 +72,7 @@ const MODELS = [
       "구조 방식": "경량 철골 모듈 (KS 인증 강재)",
       "운송 방식": "11톤 트레일러 1대 + 25톤 크레인",
     },
-    images: ["nest6-1", "nest6-2", "nest6-3", "nest6-4"],
+    images: ["nest6-1.jpg", "nest6-2.jpg", "nest6-3.svg", "nest6-4.jpg"],
   },
   {
     id: "line-9",
@@ -113,7 +113,7 @@ const MODELS = [
       "구조 방식": "경량 철골 모듈",
       "운송 방식": "11톤 트레일러 1대 + 25톤 크레인",
     },
-    images: ["line9-1", "line9-2", "line9-3", "line9-4"],
+    images: ["line9-1.jpg", "line9-2.jpg", "line9-3.svg", "line9-4.jpg"],
   },
   {
     id: "court-15",
@@ -154,7 +154,7 @@ const MODELS = [
       "구조 방식": "경량 철골 모듈 2개 결합",
       "운송 방식": "11톤 트레일러 2대 + 50톤 크레인",
     },
-    images: ["court15-1", "court15-2", "court15-3", "court15-4"],
+    images: ["court15-1.jpg", "court15-2.jpg", "court15-3.svg", "court15-4.jpg"],
   },
   {
     id: "loft-18",
@@ -195,7 +195,7 @@ const MODELS = [
       "구조 방식": "경량 철골 모듈 2개 + 복층 구조 보강",
       "운송 방식": "11톤 트레일러 2대 + 50톤 크레인",
     },
-    images: ["loft18-1", "loft18-2", "loft18-3", "loft18-4"],
+    images: ["loft18-1.jpg", "loft18-2.jpg", "loft18-3.svg", "loft18-4.jpg"],
   },
   {
     id: "family-25",
@@ -236,7 +236,7 @@ const MODELS = [
       "구조 방식": "경량 철골 모듈 3개 결합",
       "운송 방식": "11톤 트레일러 3대 + 50톤 크레인",
     },
-    images: ["family25-1", "family25-2", "family25-3", "family25-4"],
+    images: ["family25-1.jpg", "family25-2.jpg", "family25-3.svg", "family25-4.jpg"],
   },
   {
     id: "duo-34",
@@ -277,7 +277,7 @@ const MODELS = [
       "구조 방식": "경량 철골 모듈 4개 결합",
       "운송 방식": "11톤 트레일러 4대 + 100톤 크레인",
     },
-    images: ["duo34-1", "duo34-2", "duo34-3", "duo34-4"],
+    images: ["duo34-1.jpg", "duo34-2.jpg", "duo34-3.svg", "duo34-4.jpg"],
   },
   {
     id: "shop-12",
@@ -318,7 +318,7 @@ const MODELS = [
       "구조 방식": "경량 철골 모듈 2개 결합",
       "운송 방식": "11톤 트레일러 2대 + 50톤 크레인",
     },
-    images: ["shop12-1", "shop12-2", "shop12-3", "shop12-4"],
+    images: ["shop12-1.jpg", "shop12-2.jpg", "shop12-3.svg", "shop12-4.jpg"],
   },
   {
     id: "cabin-8",
@@ -359,7 +359,7 @@ const MODELS = [
       "구조 방식": "경량 철골 모듈",
       "운송 방식": "11톤 트레일러 1대 + 25톤 크레인",
     },
-    images: ["cabin8-1", "cabin8-2", "cabin8-3", "cabin8-4"],
+    images: ["cabin8-1.jpg", "cabin8-2.jpg", "cabin8-3.svg", "cabin8-4.jpg"],
   },
 ];
 
@@ -447,7 +447,7 @@ const LANDS = [
       "서울 접근 40분 · 문호리 생활권",
     ],
     cautions: ["정화조 설치가 필요합니다.", "인접 필지와 경계 측량을 계약 전 진행합니다."],
-    images: ["land-yangpyeong-1", "land-yangpyeong-2", "land-yangpyeong-3"],
+    images: ["land-yangpyeong-1.jpg", "land-yangpyeong-2.svg", "land-yangpyeong-3.jpg"],
   },
   {
     id: "land-gapyeong",
@@ -481,7 +481,7 @@ const LANDS = [
       "서울 접근 60분",
     ],
     cautions: ["완경사지로 일부 정지 작업이 필요할 수 있습니다.", "진입로 폭이 4m로 대형 크레인은 사전 협의가 필요합니다."],
-    images: ["land-gapyeong-1", "land-gapyeong-2", "land-gapyeong-3"],
+    images: ["land-gapyeong-1.jpg", "land-gapyeong-2.svg", "land-gapyeong-3.jpg"],
   },
   {
     id: "land-gimpo",
@@ -515,7 +515,7 @@ const LANDS = [
       "김포공항 25분 · 서울 서부 40분",
     ],
     cautions: ["평단가가 높은 편입니다. 수도권 프리미엄이 반영된 가격입니다."],
-    images: ["land-gimpo-1", "land-gimpo-2", "land-gimpo-3"],
+    images: ["land-gimpo-1.jpg", "land-gimpo-2.svg", "land-gimpo-3.jpg"],
   },
   {
     id: "land-goseong",
@@ -552,7 +552,7 @@ const LANDS = [
       "해안 인접지로 염해 대비 외장재 사양을 권장합니다.",
       "숙박업 등록은 별도 인허가 절차가 필요합니다.",
     ],
-    images: ["land-goseong-1", "land-goseong-2", "land-goseong-3"],
+    images: ["land-goseong-1.jpg", "land-goseong-2.svg", "land-goseong-3.jpg"],
   },
   {
     id: "land-hongcheon",
@@ -590,7 +590,7 @@ const LANDS = [
       "관정 굴착과 전기 인입 80m 비용을 예산에 반영하세요.",
       "완경사지로 토목·정지 공사가 필요합니다.",
     ],
-    images: ["land-hongcheon-1", "land-hongcheon-2", "land-hongcheon-3"],
+    images: ["land-hongcheon-1.jpg", "land-hongcheon-2.svg", "land-hongcheon-3.jpg"],
   },
   {
     id: "land-jecheon",
@@ -627,7 +627,7 @@ const LANDS = [
       "농지전용 허가와 전용부담금(㎡당 공시지가의 30%)이 발생합니다.",
       "농로 폭이 4m로 대형 크레인 진입은 사전 확인이 필요합니다.",
     ],
-    images: ["land-jecheon-1", "land-jecheon-2", "land-jecheon-3"],
+    images: ["land-jecheon-1.jpg", "land-jecheon-2.svg", "land-jecheon-3.jpg"],
   },
   {
     id: "land-seosan",
@@ -664,7 +664,7 @@ const LANDS = [
       "농지전용 허가와 전용부담금이 발생합니다.",
       "관정 굴착과 전기 인입 60m 비용이 필요합니다.",
     ],
-    images: ["land-seosan-1", "land-seosan-2", "land-seosan-3"],
+    images: ["land-seosan-1.jpg", "land-seosan-2.svg", "land-seosan-3.jpg"],
   },
   {
     id: "land-namhae",
@@ -697,7 +697,7 @@ const LANDS = [
       "평단가 60만원 · 오션뷰 매물 중 합리적",
     ],
     cautions: ["현재 계약 진행 중입니다. 해지 시 연락드릴 대기 접수만 가능합니다."],
-    images: ["land-namhae-1", "land-namhae-2", "land-namhae-3"],
+    images: ["land-namhae-1.jpg", "land-namhae-2.svg", "land-namhae-3.jpg"],
   },
 ];
 
@@ -759,9 +759,10 @@ function getModel(id) {
   return MODELS.find((m) => m.id === id) || null;
 }
 
-/** 이미지 경로 (실제 사진 교체 시 확장자만 수정) */
-function imgPath(name) {
-  return `assets/img/${name}.svg`;
+/** 이미지 경로.
+ *  images 배열에는 확장자까지 적습니다 (사진은 .jpg, 도면·지적도는 .svg). */
+function imgPath(file) {
+  return `assets/img/${file}`;
 }
 
 /** 평형으로 모듈(트레일러) 개수 산정 */
