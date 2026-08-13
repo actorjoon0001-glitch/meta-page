@@ -392,6 +392,315 @@ const REGIONS = [
   { id: "jeju", label: "제주 (선박 운송)", price: 1400 },
 ];
 
+/* =========================================================
+   토지 매물
+   price 단위는 "만원" (총액). 평단가는 price / pyeong 으로 계산합니다.
+   ========================================================= */
+
+const LAND_REGIONS = [
+  { key: "capital", label: "수도권" },
+  { key: "gangwon", label: "강원" },
+  { key: "chungcheong", label: "충청" },
+  { key: "yeongnam", label: "영남" },
+  { key: "honam", label: "호남" },
+  { key: "jeju", label: "제주" },
+];
+
+/** 지목 — buildable: 즉시 건축 가능 여부 */
+const JIMOK = {
+  대지: { buildable: true, note: "즉시 건축 가능한 지목입니다." },
+  전: { buildable: false, note: "농지전용 허가와 전용부담금이 필요합니다." },
+  답: { buildable: false, note: "농지전용 허가와 전용부담금이 필요합니다." },
+  임야: { buildable: false, note: "산지전용 허가와 대체산림자원조성비가 필요합니다." },
+};
+
+const LANDS = [
+  {
+    id: "land-yangpyeong",
+    title: "양평 서종면 남향 대지",
+    addr: "경기 양평군 서종면 문호리",
+    regionKey: "capital",
+    pyeong: 320,
+    sqm: 1058,
+    price: 24000,
+    jimok: "대지",
+    zone: "계획관리지역",
+    coverage: 40,
+    floorArea: 100,
+    road: "폭 6m 포장도로 직접 접함",
+    elec: "부지 경계 전주 15m",
+    water: "상수도 인입 가능",
+    sewage: "정화조 설치 필요",
+    slope: "평지 (경사 3° 이내)",
+    aspect: "남향",
+    view: "북한강 조망, 산 배경",
+    status: "판매중",
+    badges: ["추천"],
+    isNew: false,
+    listedAt: "2026.07.02",
+    summary:
+      "서울 강변북로에서 40분 거리, 문호리 카페거리와 5분 떨어진 남향 대지입니다. 도로에 직접 접해 있어 진입로 개설 비용이 들지 않고, 지목이 대지라 전용 절차 없이 바로 건축할 수 있습니다.",
+    features: [
+      "6m 포장도로 직접 접함 — 트레일러·크레인 진입 문제 없음",
+      "지목 대지 · 전용 절차 불필요",
+      "상수도 인입 가능, 전기 인입 거리 15m",
+      "서울 접근 40분 · 문호리 생활권",
+    ],
+    cautions: ["정화조 설치가 필요합니다.", "인접 필지와 경계 측량을 계약 전 진행합니다."],
+    images: ["land-yangpyeong-1", "land-yangpyeong-2", "land-yangpyeong-3"],
+  },
+  {
+    id: "land-gapyeong",
+    title: "가평 설악면 계곡 인근 대지",
+    addr: "경기 가평군 설악면 신천리",
+    regionKey: "capital",
+    pyeong: 210,
+    sqm: 694,
+    price: 12600,
+    jimok: "대지",
+    zone: "계획관리지역",
+    coverage: 40,
+    floorArea: 100,
+    road: "폭 4m 콘크리트 포장",
+    elec: "부지 내 인입 완료",
+    water: "지하수 관정 있음",
+    sewage: "정화조 설치 필요",
+    slope: "완경사 (약 7°)",
+    aspect: "남동향",
+    view: "계곡·숲 조망",
+    status: "판매중",
+    badges: [],
+    isNew: false,
+    listedAt: "2026.06.18",
+    summary:
+      "계곡까지 도보 5분 거리의 소형 대지입니다. 전기가 이미 들어와 있고 관정도 있어 초기 인입 비용이 적게 듭니다. 세컨하우스나 소형 스테이에 적합한 크기입니다.",
+    features: [
+      "전기 인입 완료 · 지하수 관정 보유",
+      "계곡 도보 5분 · 여름 수요 높은 입지",
+      "소형 모델 1~2동 배치에 적합",
+      "서울 접근 60분",
+    ],
+    cautions: ["완경사지로 일부 정지 작업이 필요할 수 있습니다.", "진입로 폭이 4m로 대형 크레인은 사전 협의가 필요합니다."],
+    images: ["land-gapyeong-1", "land-gapyeong-2", "land-gapyeong-3"],
+  },
+  {
+    id: "land-gimpo",
+    title: "김포 대곶면 도심 근접 대지",
+    addr: "경기 김포시 대곶면 대명리",
+    regionKey: "capital",
+    pyeong: 180,
+    sqm: 595,
+    price: 27000,
+    jimok: "대지",
+    zone: "계획관리지역",
+    coverage: 40,
+    floorArea: 100,
+    road: "폭 8m 2차선 도로 접함",
+    elec: "부지 내 인입 완료",
+    water: "상수도 인입 완료",
+    sewage: "공공하수 연결 가능",
+    slope: "평지",
+    aspect: "남향",
+    view: "개방감 좋은 평지",
+    status: "판매중",
+    badges: ["인기"],
+    isNew: false,
+    listedAt: "2026.07.21",
+    summary:
+      "상하수도와 전기가 모두 들어와 있는 즉시 착공 가능한 대지입니다. 김포공항 25분, 서울 서부권 40분으로 출퇴근이 가능한 위치라 상시 거주용으로 문의가 많습니다.",
+    features: [
+      "상하수도·전기 인입 완료 — 추가 인입 공사 불필요",
+      "공공하수 연결 가능 (정화조 불필요)",
+      "8m 2차선 도로 접함",
+      "김포공항 25분 · 서울 서부 40분",
+    ],
+    cautions: ["평단가가 높은 편입니다. 수도권 프리미엄이 반영된 가격입니다."],
+    images: ["land-gimpo-1", "land-gimpo-2", "land-gimpo-3"],
+  },
+  {
+    id: "land-goseong",
+    title: "고성 토성면 바다 조망 대지",
+    addr: "강원 고성군 토성면 봉포리",
+    regionKey: "gangwon",
+    pyeong: 265,
+    sqm: 876,
+    price: 31800,
+    jimok: "대지",
+    zone: "계획관리지역",
+    coverage: 40,
+    floorArea: 100,
+    road: "폭 6m 포장도로",
+    elec: "부지 경계 전주 25m",
+    water: "상수도 인입 가능",
+    sewage: "정화조 설치 필요",
+    slope: "평지",
+    aspect: "동향 (일출 조망)",
+    view: "바다 직선거리 300m · 오션뷰",
+    status: "판매중",
+    badges: ["오션뷰"],
+    isNew: true,
+    listedAt: "2026.08.04",
+    summary:
+      "바다까지 직선거리 300m, 2층에서 수평선이 보이는 동향 대지입니다. 스테이 운영을 목적으로 찾는 분들이 가장 많이 문의하는 입지이며, 복층 모델과 조합하면 조망 가치가 극대화됩니다.",
+    features: [
+      "오션뷰 — 복층 모델 기준 수평선 조망",
+      "해수욕장 차량 5분 · 속초 15분",
+      "스테이 사업자 문의 다수 · 숙박업 등록 가능 지역",
+      "동향 배치로 일출 조망",
+    ],
+    cautions: [
+      "해안 인접지로 염해 대비 외장재 사양을 권장합니다.",
+      "숙박업 등록은 별도 인허가 절차가 필요합니다.",
+    ],
+    images: ["land-goseong-1", "land-goseong-2", "land-goseong-3"],
+  },
+  {
+    id: "land-hongcheon",
+    title: "홍천 서면 대면적 임야",
+    addr: "강원 홍천군 서면 팔봉리",
+    regionKey: "gangwon",
+    pyeong: 600,
+    sqm: 1983,
+    price: 15000,
+    jimok: "임야",
+    zone: "계획관리지역",
+    coverage: 40,
+    floorArea: 100,
+    road: "폭 5m 마을도로 접함",
+    elec: "전주까지 약 80m",
+    water: "관정 굴착 필요",
+    sewage: "정화조 설치 필요",
+    slope: "완경사 (약 10°)",
+    aspect: "남서향",
+    view: "산 조망 · 이웃 없음",
+    status: "판매중",
+    badges: [],
+    isNew: false,
+    listedAt: "2026.05.30",
+    summary:
+      "600평 대면적으로 여러 동을 배치하거나 넓은 마당을 쓰기 좋은 임야입니다. 평단가가 25만원으로 낮은 대신 산지전용 절차와 부대 공사비를 함께 계산해야 합니다.",
+    features: [
+      "600평 대면적 — 다동 배치 또는 넓은 마당 가능",
+      "평단가 25만원 · 이 목록에서 가장 저렴",
+      "사방이 트인 산 조망, 인접 주택 없음",
+      "스테이 단지 구성 검토 가능",
+    ],
+    cautions: [
+      "산지전용 허가와 대체산림자원조성비가 발생합니다.",
+      "관정 굴착과 전기 인입 80m 비용을 예산에 반영하세요.",
+      "완경사지로 토목·정지 공사가 필요합니다.",
+    ],
+    images: ["land-hongcheon-1", "land-hongcheon-2", "land-hongcheon-3"],
+  },
+  {
+    id: "land-jecheon",
+    title: "제천 봉양읍 농지",
+    addr: "충북 제천시 봉양읍 미당리",
+    regionKey: "chungcheong",
+    pyeong: 480,
+    sqm: 1587,
+    price: 9600,
+    jimok: "전",
+    zone: "계획관리지역",
+    coverage: 40,
+    floorArea: 100,
+    road: "폭 4m 농로 접함",
+    elec: "전주까지 약 40m",
+    water: "상수도 인입 가능",
+    sewage: "정화조 설치 필요",
+    slope: "평지",
+    aspect: "남향",
+    view: "논밭 전경 · 원경 산",
+    status: "판매중",
+    badges: ["가성비"],
+    isNew: false,
+    listedAt: "2026.04.12",
+    summary:
+      "평단가 20만원의 남향 평지 농지입니다. 텃밭을 크게 쓰면서 소형 주택을 놓으려는 분들께 적합합니다. 농지전용 절차가 필요하므로 일정에 6~10주를 더 잡으셔야 합니다.",
+    features: [
+      "평단가 20만원 · 480평 대면적",
+      "평지라 정지 공사 비용이 적음",
+      "남향 · 텃밭 활용에 유리",
+      "중앙고속도로 IC 15분",
+    ],
+    cautions: [
+      "농지전용 허가와 전용부담금(㎡당 공시지가의 30%)이 발생합니다.",
+      "농로 폭이 4m로 대형 크레인 진입은 사전 확인이 필요합니다.",
+    ],
+    images: ["land-jecheon-1", "land-jecheon-2", "land-jecheon-3"],
+  },
+  {
+    id: "land-seosan",
+    title: "서산 운산면 저가 농지",
+    addr: "충남 서산시 운산면 여미리",
+    regionKey: "chungcheong",
+    pyeong: 350,
+    sqm: 1157,
+    price: 7000,
+    jimok: "전",
+    zone: "생산관리지역",
+    coverage: 20,
+    floorArea: 80,
+    road: "폭 4m 농로 접함",
+    elec: "전주까지 약 60m",
+    water: "관정 굴착 필요",
+    sewage: "정화조 설치 필요",
+    slope: "평지",
+    aspect: "남동향",
+    view: "농촌 전경",
+    status: "판매중",
+    badges: ["가성비"],
+    isNew: false,
+    listedAt: "2026.03.08",
+    summary:
+      "총액 7,000만원으로 이 목록에서 가장 저렴한 매물입니다. 생산관리지역이라 건폐율이 20%로 낮아 큰 집을 짓기는 어렵지만, 소형 세컨하우스 용도로는 충분합니다.",
+    features: [
+      "총액 7,000만원 · 최저가 매물",
+      "평지 350평 · 텃밭 중심 활용에 적합",
+      "서해안고속도로 IC 20분",
+    ],
+    cautions: [
+      "생산관리지역으로 건폐율이 20%로 제한됩니다.",
+      "농지전용 허가와 전용부담금이 발생합니다.",
+      "관정 굴착과 전기 인입 60m 비용이 필요합니다.",
+    ],
+    images: ["land-seosan-1", "land-seosan-2", "land-seosan-3"],
+  },
+  {
+    id: "land-namhae",
+    title: "남해 삼동면 바다 인접 대지",
+    addr: "경남 남해군 삼동면 지족리",
+    regionKey: "yeongnam",
+    pyeong: 240,
+    sqm: 793,
+    price: 14400,
+    jimok: "대지",
+    zone: "계획관리지역",
+    coverage: 40,
+    floorArea: 100,
+    road: "폭 6m 포장도로",
+    elec: "부지 경계 전주 20m",
+    water: "상수도 인입 가능",
+    sewage: "정화조 설치 필요",
+    slope: "평지",
+    aspect: "남향",
+    view: "바다 직선거리 500m",
+    status: "계약중",
+    badges: ["오션뷰"],
+    isNew: false,
+    listedAt: "2026.06.02",
+    summary:
+      "남해 독일마을과 차량 10분 거리의 남향 대지입니다. 바다가 보이는 입지 대비 평단가가 60만원으로 합리적입니다. 현재 계약 진행 중이라 대기 접수만 받고 있습니다.",
+    features: [
+      "바다 직선거리 500m · 남향 배치 가능",
+      "독일마을 10분 · 관광 수요 지역",
+      "평단가 60만원 · 오션뷰 매물 중 합리적",
+    ],
+    cautions: ["현재 계약 진행 중입니다. 해지 시 연락드릴 대기 접수만 가능합니다."],
+    images: ["land-namhae-1", "land-namhae-2", "land-namhae-3"],
+  },
+];
+
 /* 고객 후기 ------------------------------------------------------------- */
 const REVIEWS = [
   { model: "nest-6", name: "김○○", rating: 5, date: "2026.07.28", region: "경기 양평",
@@ -469,6 +778,35 @@ function starString(rating) {
   return "★★★★★".slice(0, full) + "☆☆☆☆☆".slice(0, 5 - full);
 }
 
+/* ---- 토지 유틸 ---- */
+
+/** 토지 ID로 조회 */
+function getLand(id) {
+  return LANDS.find((l) => l.id === id) || null;
+}
+
+/** 평단가 (만원/평) */
+function pricePerPyeong(land) {
+  return land.price / land.pyeong;
+}
+
+/** 건축 가능 바닥면적 (평) = 대지면적 × 건폐율 */
+function buildableArea(land) {
+  return Math.floor((land.pyeong * land.coverage) / 100);
+}
+
+/** 이 땅에 놓을 수 있는 모델 (건폐율 기준) */
+function fittingModels(land) {
+  const max = buildableArea(land);
+  return MODELS.filter((m) => m.pyeong <= max).sort((a, b) => b.pyeong - a.pyeong);
+}
+
+/** 지목에 따른 전용 절차 필요 여부 */
+function needsConversion(land) {
+  const info = JIMOK[land.jimok];
+  return info ? !info.buildable : false;
+}
+
 /* ---- localStorage 스토어 (장바구니 / 찜) ---- */
 const Store = {
   read(key, fallback) {
@@ -491,22 +829,43 @@ const Store = {
 const CART_KEY = "moduhaus_cart";
 const WISH_KEY = "moduhaus_wish";
 
+/* 장바구니에는 주택(model)과 토지(land) 두 종류가 담깁니다.
+   kind 가 없는 기존 데이터는 주택으로 간주합니다. */
 const Cart = {
   all() {
-    return Store.read(CART_KEY, []);
+    return Store.read(CART_KEY, []).map(function (i) {
+      return { kind: i.kind || "model", id: i.id, options: i.options || [], qty: i.qty || 1 };
+    });
   },
   count() {
     return Cart.all().reduce((n, item) => n + item.qty, 0);
   },
-  /** 같은 모델 + 같은 옵션 조합이면 수량만 증가 */
-  add(modelId, optionIds, qty) {
+  /** 담긴 항목이 유효한지 (삭제된 상품 방지) */
+  exists(item) {
+    return item.kind === "land" ? !!getLand(item.id) : !!getModel(item.id);
+  },
+  /**
+   * @param {"model"|"land"} kind
+   * 주택: 같은 모델 + 같은 옵션 조합이면 수량만 증가
+   * 토지: 필지는 하나뿐이므로 항상 수량 1, 중복 담기는 무시
+   */
+  add(kind, id, optionIds, qty) {
     const items = Cart.all();
-    const key = optionIds.slice().sort().join("|");
-    const hit = items.find((i) => i.id === modelId && i.options.slice().sort().join("|") === key);
+    if (kind === "land") {
+      const dup = items.find((i) => i.kind === "land" && i.id === id);
+      if (dup) return { items: items, duplicated: true };
+      items.push({ kind: "land", id: id, options: [], qty: 1 });
+      Store.write(CART_KEY, items);
+      return { items: items, duplicated: false };
+    }
+    const key = (optionIds || []).slice().sort().join("|");
+    const hit = items.find(
+      (i) => i.kind === "model" && i.id === id && i.options.slice().sort().join("|") === key
+    );
     if (hit) hit.qty += qty || 1;
-    else items.push({ id: modelId, options: optionIds || [], qty: qty || 1 });
+    else items.push({ kind: "model", id: id, options: optionIds || [], qty: qty || 1 });
     Store.write(CART_KEY, items);
-    return items;
+    return { items: items, duplicated: false };
   },
   remove(index) {
     const items = Cart.all();
@@ -515,15 +874,19 @@ const Cart = {
   },
   setQty(index, qty) {
     const items = Cart.all();
-    if (!items[index]) return;
+    if (!items[index] || items[index].kind === "land") return; // 토지는 수량 고정
     items[index].qty = Math.max(1, Math.min(99, qty));
     Store.write(CART_KEY, items);
   },
   clear() {
     Store.write(CART_KEY, []);
   },
-  /** 한 줄(상품+옵션)의 단가 */
+  /** 한 줄의 단가 */
   unitPrice(item) {
+    if (item.kind === "land") {
+      const l = getLand(item.id);
+      return l ? l.price : 0;
+    }
     const m = getModel(item.id);
     if (!m) return 0;
     const opt = (item.options || []).reduce((sum, id) => {
@@ -532,8 +895,20 @@ const Cart = {
     }, 0);
     return m.price + opt;
   },
+  /** 주택 합계 (부가세 대상) */
+  modelTotal() {
+    return Cart.all()
+      .filter((i) => i.kind === "model")
+      .reduce((sum, i) => sum + Cart.unitPrice(i) * i.qty, 0);
+  },
+  /** 토지 합계 (토지는 부가세 면세) */
+  landTotal() {
+    return Cart.all()
+      .filter((i) => i.kind === "land")
+      .reduce((sum, i) => sum + Cart.unitPrice(i) * i.qty, 0);
+  },
   total() {
-    return Cart.all().reduce((sum, i) => sum + Cart.unitPrice(i) * i.qty, 0);
+    return Cart.modelTotal() + Cart.landTotal();
   },
 };
 

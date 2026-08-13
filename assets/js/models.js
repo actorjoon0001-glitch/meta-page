@@ -18,6 +18,7 @@
   const title = document.getElementById("list-title");
   const desc = document.getElementById("list-desc");
   const crumb = document.getElementById("crumb-current");
+  const DEFAULT_DESC = desc.textContent.trim(); // 필터 해제 시 되돌릴 기본 문구
 
   const params = new URLSearchParams(location.search);
   const state = {
@@ -99,6 +100,7 @@
     if (state.wish) desc.textContent = "하트를 누른 상품이 여기에 모입니다.";
     else if (state.q) desc.textContent = "모델명, 용도, 평형으로 검색할 수 있습니다.";
     else if (cat) desc.textContent = `${cat.label} 카테고리의 모델입니다.`;
+    else desc.textContent = DEFAULT_DESC;
 
     /* 목록 */
     if (rows.length === 0) {
@@ -113,6 +115,22 @@
       list.innerHTML = rows
         .map(function (m, i) { return productCardHTML(m, ranked && i < 4 ? { rank: i + 1 } : null); })
         .join("");
+    }
+
+    /* 찜 모드일 때 반대편(토지) 안내 */
+    const oldCross = document.getElementById("wish-cross");
+    if (oldCross) oldCross.remove();
+    if (state.wish) {
+      const wishedLands = LANDS.filter(function (l) { return wishIds.indexOf(l.id) !== -1; }).length;
+      if (wishedLands > 0) {
+        list.insertAdjacentHTML(
+          "afterend",
+          `<p class="note-box" id="wish-cross" style="margin-top:24px">
+             찜한 토지 매물이 <strong>${wishedLands}건</strong> 있습니다.
+             <a href="lands.html?wish=1" class="link-arrow" style="margin-left:6px">토지 찜 목록 보기</a>
+           </p>`
+        );
+      }
     }
 
     count.innerHTML = "총 <strong>" + rows.length + "개</strong>";

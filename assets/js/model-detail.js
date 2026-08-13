@@ -395,7 +395,7 @@
 
   /* ---- 장바구니 ---- */
   function addToCart() {
-    Cart.add(m.id, picked.slice(), qty());
+    Cart.add("model", m.id, picked.slice(), qty());
     toast(`${m.name} 상품을 장바구니에 담았습니다.`, "cart.html", "장바구니 보기");
   }
   document.getElementById("add-cart").addEventListener("click", addToCart);

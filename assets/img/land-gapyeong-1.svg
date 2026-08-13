@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" role="img"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ccd8dd"/><stop offset="1" stop-color="#e9e9dc"/>
+</linearGradient>
+<radialGradient id="sun" cx="0.72" cy="0.14" r="0.5">
+  <stop offset="0" stop-color="#fff8e6" stop-opacity=".8"/>
+  <stop offset="1" stop-color="#fff8e6" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="fieldG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+  <stop offset="1" stop-color="#000000" stop-opacity=".10"/>
+</linearGradient>
+<linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#7fa6b8"/><stop offset="1" stop-color="#5b8598"/>
+</linearGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3"/>
+  <feColorMatrix type="saturate" values="0"/></filter>
+</defs><rect width="1600" height="1200" fill="url(#sky)"/><rect width="1600" height="1200" fill="url(#sun)"/><path d="M0 590 Q 280 470 620 570 T 1200 510 T 1600 580 L1600 660 L0 660 Z" fill="#879c76" opacity=".45"/><path d="M0 636 Q 420 550 880 620 T 1600 590 L1600 660 L0 660 Z" fill="#3d5340" opacity=".28"/><rect y="660" width="1600" height="540" fill="#b3c396"/><rect y="660" width="1600" height="540" fill="url(#fieldG)"/><path d="M0 1200 L0 700 q 500 -60 1600 30 L1600 1200 Z" fill="#000" opacity=".04"/><path d="M300 660 L520 660 L620 1200 L-120 1200 Z" fill="#cbc2ab"/><path d="M300 660 L520 660 L620 1200 L-120 1200 Z" fill="#000" opacity=".05"/><rect x="356" y="795" width="28" height="12" fill="#fff" opacity=".45"/><rect x="317" y="914" width="36" height="15" fill="#fff" opacity=".45"/><rect x="278" y="1033" width="43" height="17" fill="#fff" opacity=".45"/><rect x="239" y="1151" width="51" height="19" fill="#fff" opacity=".45"/><path d="M880 674 L1470 704 L1580 1166 L960 1104 Z" fill="#3d5340" opacity=".10"/><path d="M880 674 L1470 704 L1580 1166 L960 1104 Z" fill="none" stroke="#3d5340" stroke-width="6" stroke-dasharray="26 16" opacity=".75"/><circle cx="880" cy="674" r="13" fill="#fff" stroke="#3d5340" stroke-width="6"/><circle cx="1470" cy="704" r="13" fill="#fff" stroke="#3d5340" stroke-width="6"/><circle cx="1580" cy="1166" r="13" fill="#fff" stroke="#3d5340" stroke-width="6"/><circle cx="960" cy="1104" r="13" fill="#fff" stroke="#3d5340" stroke-width="6"/><ellipse cx="120" cy="564" rx="83" ry="115" fill="#3d5340" opacity=".38"/><rect x="117" y="564" width="7" height="133" fill="#3d5340" opacity=".38"/><ellipse cx="240" cy="613" rx="50" ry="70" fill="#3d5340" opacity=".38"/><rect x="237" y="613" width="7" height="81" fill="#3d5340" opacity=".38"/><ellipse cx="60" cy="608" rx="54" ry="75" fill="#3d5340" opacity=".38"/><rect x="57" y="608" width="7" height="87" fill="#3d5340" opacity=".38"/><rect x="300" y="510" width="9" height="220" fill="#3d5340" opacity=".5"/><rect x="270" y="510" width="70" height="8" fill="#3d5340" opacity=".5"/><rect width="1600" height="1200" filter="url(#grain)" opacity=".045" style="mix-blend-mode:multiply"/><text x="1548" y="1154" text-anchor="end" font-family="system-ui,sans-serif" font-size="28" font-weight="600" letter-spacing="2" fill="#1b1a17" opacity=".3">GAPYEONG</text></svg>

@@ -355,6 +355,66 @@ table { border-collapse: collapse; }
 }
 .tag--point { background: var(--brand-soft); color: var(--brand-dark); font-weight: 600; }
 
+/* ---------- 10-1. 토지 매물 ---------- */
+.gnb__link--land { color: var(--ok); font-weight: 700; }
+
+.flag--ocean { background: #2b6d8f; }
+.flag--value { background: #2f7a52; }
+
+.card__per { font-size: 12.5px; color: var(--ink-3); }
+.card__status {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgba(22, 22, 26, .55); color: #fff; font-size: 15px; font-weight: 700;
+  letter-spacing: .02em; z-index: 3;
+}
+.card--land.is-closed .card__media img { filter: grayscale(.5); }
+
+/* 토지 상세 */
+.land-facts {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: var(--r-lg);
+  overflow: hidden; margin: 20px 0;
+}
+@media (max-width: 760px) { .land-facts { grid-template-columns: repeat(2, 1fr); } }
+.land-fact { background: #fff; padding: 16px 14px; text-align: center; }
+.land-fact dt { font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+.land-fact dd { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -.03em; }
+.land-fact dd small { font-size: 12px; font-weight: 500; color: var(--ink-3); }
+
+.alert {
+  display: flex; gap: 10px; padding: 14px 16px; border-radius: var(--r);
+  font-size: 13.5px; line-height: 1.7;
+}
+.alert--warn { background: #fdf4e3; color: #7a5710; }
+.alert--info { background: #eef4fb; color: #2a4d78; }
+.alert__icon { flex: none; font-size: 15px; line-height: 1.5; }
+
+/* 땅 + 집 패키지 */
+.package {
+  border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 28px);
+  background: var(--bg-3);
+}
+.package__pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 14px 0 18px; }
+.pkg-model {
+  border: 1px solid var(--line); border-radius: var(--r); padding: 12px; background: #fff;
+  cursor: pointer; text-align: left; transition: border-color .15s, background-color .15s;
+}
+.pkg-model:hover { border-color: var(--ink-3); }
+.pkg-model[aria-pressed="true"] { border-color: var(--ink); background: var(--bg-2); }
+.pkg-model strong { display: block; font-size: 14px; color: var(--ink); }
+.pkg-model span { font-size: 12.5px; color: var(--ink-3); }
+.pkg-sum { display: grid; gap: 0; }
+.pkg-row {
+  display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;
+  font-size: 14px; border-bottom: 1px solid var(--line);
+}
+.pkg-row span:last-child { color: var(--ink); font-weight: 600; }
+.pkg-total {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding-top: 16px; margin-top: 6px; border-top: 2px solid var(--ink);
+}
+.pkg-total b { font-size: clamp(23px, 2.6vw, 28px); color: var(--ink); letter-spacing: -.04em; }
+
 /* ---------- 11. 목록 페이지 도구 ---------- */
 .page-head { padding-block: 28px 20px; }
 .breadcrumb { display: flex; gap: 6px; font-size: 12.5px; color: var(--ink-4); margin-bottom: 10px; }

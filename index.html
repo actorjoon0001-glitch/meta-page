@@ -108,6 +108,30 @@
     </div>
   </section>
 
+  <!-- 토지 매물 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-head__text">
+          <h2 class="h2">🌳 토지 매물</h2>
+          <p class="sec-head__sub" id="land-sub">모듈러 주택 설치가 가능한지 저희가 먼저 확인한 매물만 올립니다</p>
+        </div>
+        <a class="sec-more" href="lands.html">매물 전체보기</a>
+      </div>
+      <div class="product-grid product-grid--3" id="land-grid"></div>
+
+      <div class="promo promo--green" style="margin-top:20px;min-height:0;padding:26px clamp(22px,3vw,34px)">
+        <span class="promo__deco" aria-hidden="true"></span>
+        <h3>땅부터 집까지 한 번에</h3>
+        <p style="max-width:56ch">
+          토지 계약 · 인허가 · 기초공사 · 주택 설치를 담당자 한 명이 끝까지 관리합니다.
+          땅만 사고 시공사를 따로 찾느라 시간을 쓰지 않으셔도 됩니다.
+        </p>
+        <a href="lands.html" class="link-arrow" style="color:#fff;margin-top:14px">땅+집 패키지 보기</a>
+      </div>
+    </div>
+  </section>
+
   <!-- 전체 상품 -->
   <section class="section section--gray">
     <div class="wrap">
@@ -207,6 +231,18 @@
     .slice(0, 4)
     .map((m) => productCardHTML(m))
     .join("");
+
+  /* 토지 매물 — 판매중 매물 3건 (최신순) */
+  const onSale = LANDS.filter((l) => l.status === "판매중");
+  document.getElementById("land-grid").innerHTML = onSale
+    .slice()
+    .sort((a, b) => b.listedAt.localeCompare(a.listedAt))
+    .slice(0, 3)
+    .map(landCardHTML)
+    .join("");
+  const cheapest = Math.min(...onSale.map((l) => pricePerPyeong(l)));
+  document.getElementById("land-sub").textContent =
+    `현재 ${onSale.length}건 · 평당 ${Math.round(cheapest).toLocaleString("ko-KR")}만원부터`;
 
   /* 전체 */
   document.getElementById("all-grid").innerHTML = MODELS.map((m) => productCardHTML(m)).join("");

@@ -36,6 +36,33 @@ const FORM_ENDPOINT = "";
   if (carriedModel && getModel(carriedModel)) modelSel.value = carriedModel;
   if (params.get("type") === "visit") document.getElementById("purpose").value = "쇼룸방문";
 
+  /* ---- 토지 상세에서 넘어온 경우 ---- */
+  const carriedLand = getLand(params.get("land"));
+  if (carriedLand) {
+    const box = document.getElementById("quote-carry");
+    const lines = document.getElementById("quote-carry-lines");
+    lines.innerHTML =
+      row("매물", carriedLand.title) +
+      row("위치", carriedLand.addr) +
+      row("면적", carriedLand.pyeong.toLocaleString("ko-KR") + "평") +
+      row("가격", formatPrice(carriedLand.price));
+    box.hidden = false;
+
+    document.getElementById("purpose").value = "토지매물";
+    const siteInput = document.getElementById("site");
+    if (!siteInput.value) siteInput.value = carriedLand.addr;
+
+    const msg = document.getElementById("message");
+    msg.value =
+      "[관심 토지 매물]\n" +
+      `매물: ${carriedLand.title}\n` +
+      `위치: ${carriedLand.addr}\n` +
+      `면적: ${carriedLand.pyeong}평 (${carriedLand.sqm}㎡) · ${carriedLand.jimok} · ${carriedLand.zone}\n` +
+      `가격: ${formatPrice(carriedLand.price)}\n` +
+      (carriedLand.status !== "판매중" ? `상태: ${carriedLand.status} — 대기 접수 희망\n` : "") +
+      "\n" + msg.value;
+  }
+
   /* ---- 장바구니에서 넘어온 경우 ---- */
   if (params.get("from") === "cart" && Cart.count() > 0) {
     const box = document.getElementById("quote-carry");
@@ -45,6 +72,13 @@ const FORM_ENDPOINT = "";
     let html = "";
     let text = "[장바구니 구성]\n";
     items.forEach(function (item) {
+      if (item.kind === "land") {
+        const l = getLand(item.id);
+        if (!l) return;
+        html += row("토지 · " + l.title, formatPrice(l.price));
+        text += `- [토지] ${l.title} (${l.addr}, ${l.pyeong}평 ${l.jimok}) — ${formatPrice(l.price)}\n`;
+        return;
+      }
       const m = getModel(item.id);
       if (!m) return;
       const optLabels = (item.options || [])
@@ -54,13 +88,14 @@ const FORM_ENDPOINT = "";
         })
         .filter(Boolean);
       html += row(m.name + " ×" + item.qty, formatPrice(Cart.unitPrice(item) * item.qty));
-      text += `- ${m.name} ×${item.qty}` +
+      text += `- [주택] ${m.name} ×${item.qty}` +
         (optLabels.length ? ` (옵션: ${optLabels.join(", ")})` : "") +
         ` — ${formatPrice(Cart.unitPrice(item) * item.qty)}\n`;
     });
-    const vatTotal = Cart.total() * 1.1;
-    html += row("합계 (VAT 포함)", formatPrice(vatTotal));
-    text += `합계(VAT 포함): ${formatPrice(vatTotal)}\n\n`;
+    /* 주택만 부가세 대상, 토지는 면세 */
+    const grand = Cart.modelTotal() * 1.1 + Cart.landTotal();
+    html += row("합계 (주택 VAT 포함)", formatPrice(grand));
+    text += `합계(주택 부가세 포함, 토지 면세): ${formatPrice(grand)}\n\n`;
 
     lines.innerHTML = html;
     box.hidden = false;

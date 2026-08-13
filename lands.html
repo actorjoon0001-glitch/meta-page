@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>토지 매물 — MODUHAUS</title>
+<meta name="description" content="모듈러 주택 설치가 검증된 토지만 골라 소개합니다. 지목·용도지역·진입로·인입 조건을 모두 공개합니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b4653b'/><rect x='8' y='10' width='16' height='4' fill='white'/><rect x='8' y='18' width='16' height='4' fill='white'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<div data-chrome-header></div>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <ol><li><a href="index.html">홈</a></li><li id="crumb-current">토지 매물</li></ol>
+      </nav>
+      <h1 class="h2" id="list-title">토지 매물</h1>
+      <p class="lead" style="margin-top:8px;max-width:64ch" id="list-desc">
+        모듈러 주택을 놓을 수 있는지 저희가 먼저 확인한 매물만 올립니다.
+        진입로 폭, 크레인 작업 반경, 전기·상수도 인입 조건을 모두 공개합니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+
+      <div class="alert alert--info" style="margin-bottom:20px">
+        <span class="alert__icon" aria-hidden="true">ℹ</span>
+        <span>
+          <strong>토지는 부가세가 붙지 않습니다.</strong> 다만 취득세(농지 3.4% / 대지 4.6%)와 중개보수가 별도로 발생하며,
+          지목이 <strong>전·답·임야</strong>인 경우 전용 허가와 부담금이 추가됩니다. 매물마다 상세 페이지에 표기해 두었습니다.
+        </span>
+      </div>
+
+      <div class="filter-chips" id="region-chips" role="group" aria-label="지역 필터"></div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <label class="sr-only" for="f-jimok">지목</label>
+        <select class="select" id="f-jimok">
+          <option value="">지목 전체</option>
+          <option value="대지">대지 (즉시 건축)</option>
+          <option value="전">전</option>
+          <option value="답">답</option>
+          <option value="임야">임야</option>
+        </select>
+        <label class="sr-only" for="f-area">면적</label>
+        <select class="select" id="f-area">
+          <option value="">면적 전체</option>
+          <option value="0-200">200평 이하</option>
+          <option value="200-350">200~350평</option>
+          <option value="350-500">350~500평</option>
+          <option value="500-99999">500평 이상</option>
+        </select>
+        <label class="sr-only" for="f-price">가격</label>
+        <select class="select" id="f-price">
+          <option value="">가격 전체</option>
+          <option value="0-10000">1억원 이하</option>
+          <option value="10000-20000">1억 ~ 2억원</option>
+          <option value="20000-30000">2억 ~ 3억원</option>
+          <option value="30000-999999">3억원 이상</option>
+        </select>
+        <button class="btn btn--ghost btn--sm" type="button" id="f-reset">필터 초기화</button>
+      </div>
+
+      <div class="list-tools">
+        <p class="list-count" id="result-count" role="status"></p>
+        <div class="sort-tabs" id="sort-tabs" role="group" aria-label="정렬">
+          <button class="sort-tab" type="button" data-sort="latest" aria-pressed="true">최신순</button>
+          <button class="sort-tab" type="button" data-sort="price-asc">낮은가격순</button>
+          <button class="sort-tab" type="button" data-sort="price-desc">높은가격순</button>
+          <button class="sort-tab" type="button" data-sort="per-asc">평단가낮은순</button>
+          <button class="sort-tab" type="button" data-sort="area-desc">넓은면적순</button>
+        </div>
+      </div>
+
+      <div class="product-grid product-grid--3" id="land-list"></div>
+
+      <div class="note-box" style="margin-top:36px">
+        찾으시는 지역의 매물이 없나요? 원하는 조건을 남겨 주시면 매물이 나올 때 먼저 연락드립니다.
+        <a href="contact.html" class="link-arrow" style="margin-left:6px">매물 요청하기</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section--tight" style="padding-bottom:56px">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 class="h2">땅과 집을 함께 사면 절차가 하나로 줄어듭니다</h2>
+          <p>토지 계약, 인허가, 기초공사, 주택 설치를 저희가 한 번에 진행합니다. 담당자 한 명이 끝까지 관리합니다.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--light btn--lg" href="contact.html">패키지 상담</a>
+          <a class="btn btn--outline-light btn--lg" href="models.html">주택 모델 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div data-chrome-footer></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/lands.js"></script>
+</body>
+</html>

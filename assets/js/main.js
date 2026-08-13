@@ -73,6 +73,49 @@ function productCardHTML(m, opt) {
     </article>`;
 }
 
+/* ---- 토지 매물 카드 --------------------------------------------------- */
+function landCardHTML(l) {
+  const perPyeong = pricePerPyeong(l);
+  const sold = l.status !== "판매중";
+  const flags = (l.badges || [])
+    .map(function (b) {
+      const cls = b === "오션뷰" ? "flag flag--ocean" : b === "가성비" ? "flag flag--value" : "flag";
+      return `<span class="${cls}">${b}</span>`;
+    })
+    .join("");
+
+  return `
+    <article class="card card--land${sold ? " is-closed" : ""}" data-id="${l.id}">
+      <div class="card__media">
+        <a class="card__link" href="land.html?id=${l.id}">
+          <img src="${imgPath(l.images[0])}" alt="${l.title} 부지 전경" loading="lazy" width="1600" height="1200">
+        </a>
+        <div class="card__flags">${l.isNew ? '<span class="flag flag--new">NEW</span>' : ""}${flags}</div>
+        <button class="wish-btn" type="button" data-wish="${l.id}"
+                aria-pressed="false" aria-label="${l.title} 찜하기">♥</button>
+        ${sold ? `<span class="card__status">${l.status}</span>` : ""}
+      </div>
+      <div class="card__body">
+        <p class="card__cat">${l.addr}</p>
+        <h3 class="card__name"><a href="land.html?id=${l.id}">${l.title}</a></h3>
+        <p class="card__price">
+          <span class="card__now">${formatPrice(l.price)}</span>
+          <span class="card__per">평당 ${Math.round(perPyeong).toLocaleString("ko-KR")}만원</span>
+        </p>
+        <p class="card__meta">
+          <span>${l.pyeong.toLocaleString("ko-KR")}평</span><span>·</span>
+          <span>${l.sqm.toLocaleString("ko-KR")}㎡</span><span>·</span>
+          <span>${l.aspect}</span>
+        </p>
+        <p class="card__tags">
+          <span class="tag ${needsConversion(l) ? "" : "tag--point"}">${l.jimok}</span>
+          <span class="tag">${l.zone}</span>
+          <span class="tag">건폐율 ${l.coverage}%</span>
+        </p>
+      </div>
+    </article>`;
+}
+
 /* ---- 공통 크롬(헤더/푸터) 렌더 --------------------------------------- */
 (function () {
   "use strict";
@@ -127,6 +170,7 @@ function productCardHTML(m, opt) {
               ${CATEGORIES.map(
                 (c) => `<li><a class="gnb__link" href="models.html?type=${c.key}">${c.label}</a></li>`
               ).join("")}
+              <li><a class="gnb__link gnb__link--land" href="lands.html">🌳 토지 매물</a></li>
               <li><a class="gnb__link gnb__link--accent" href="estimate.html">견적 계산</a></li>
               <li><a class="gnb__link" href="process.html">시공 절차</a></li>
               <li><a class="gnb__link" href="about.html">회사 소개</a></li>
@@ -157,9 +201,9 @@ function productCardHTML(m, opt) {
             <div>
               <h4>상품</h4>
               <ul class="footer__links">
-                <li><a href="models.html">전체 모델</a></li>
-                <li><a href="models.html?sort=review">후기 많은 순</a></li>
-                <li><a href="models.html?sort=price-asc">낮은 가격순</a></li>
+                <li><a href="models.html">주택 전체 모델</a></li>
+                <li><a href="lands.html">토지 매물</a></li>
+                <li><a href="lands.html?sort=price-asc">낮은 가격 토지</a></li>
                 <li><a href="estimate.html">견적 계산기</a></li>
               </ul>
             </div>
@@ -261,12 +305,16 @@ function productCardHTML(m, opt) {
     const btn = e.target.closest("[data-wish]");
     if (!btn) return;
     e.preventDefault();
-    const added = Wish.toggle(btn.dataset.wish);
+    const id = btn.dataset.wish;
+    const added = Wish.toggle(id);
     syncWishButtons();
-    const m = getModel(btn.dataset.wish);
+    const land = getLand(id);
+    const m = land ? null : getModel(id);
+    const name = land ? land.title : m ? m.name : "상품";
+    const listHref = land ? "lands.html?wish=1" : "models.html?wish=1";
     toast(
-      added ? `${m ? m.name : "상품"}을(를) 찜했습니다.` : "찜을 해제했습니다.",
-      added ? "models.html?wish=1" : null,
+      added ? `${name} 찜했습니다.` : "찜을 해제했습니다.",
+      added ? listHref : null,
       added ? "찜 목록 보기" : null
     );
   });
