@@ -36,6 +36,42 @@ const FORM_ENDPOINT = "";
   if (carriedModel && getModel(carriedModel)) modelSel.value = carriedModel;
   if (params.get("type") === "visit") document.getElementById("purpose").value = "쇼룸방문";
 
+  /* ---- 장바구니에서 넘어온 경우 ---- */
+  if (params.get("from") === "cart" && Cart.count() > 0) {
+    const box = document.getElementById("quote-carry");
+    const lines = document.getElementById("quote-carry-lines");
+    const items = Cart.all();
+
+    let html = "";
+    let text = "[장바구니 구성]\n";
+    items.forEach(function (item) {
+      const m = getModel(item.id);
+      if (!m) return;
+      const optLabels = (item.options || [])
+        .map(function (oid) {
+          const o = OPTIONS.find(function (x) { return x.id === oid; });
+          return o ? o.label : null;
+        })
+        .filter(Boolean);
+      html += row(m.name + " ×" + item.qty, formatPrice(Cart.unitPrice(item) * item.qty));
+      text += `- ${m.name} ×${item.qty}` +
+        (optLabels.length ? ` (옵션: ${optLabels.join(", ")})` : "") +
+        ` — ${formatPrice(Cart.unitPrice(item) * item.qty)}\n`;
+    });
+    const vatTotal = Cart.total() * 1.1;
+    html += row("합계 (VAT 포함)", formatPrice(vatTotal));
+    text += `합계(VAT 포함): ${formatPrice(vatTotal)}\n\n`;
+
+    lines.innerHTML = html;
+    box.hidden = false;
+
+    const msg = document.getElementById("message");
+    msg.value = text + msg.value;
+
+    /* 담긴 상품이 하나면 관심 모델에 자동 선택 */
+    if (items.length === 1 && getModel(items[0].id)) modelSel.value = items[0].id;
+  }
+
   const carriedTotal = Number(params.get("total"));
   if (carriedTotal > 0) {
     const box = document.getElementById("quote-carry");
@@ -68,6 +104,26 @@ const FORM_ENDPOINT = "";
       "예상 총액(VAT 포함): " + formatPrice(carriedTotal) + "\n\n";
     const message = document.getElementById("message");
     message.value = summaryText + message.value;
+  } else if (carriedModel && getModel(carriedModel)) {
+    /* 상품 상세에서 옵션만 들고 온 경우 (총액 없음) */
+    const optionIds = (params.get("options") || "").split(",").filter(Boolean);
+    const optionLabels = OPTIONS.filter(function (o) { return optionIds.indexOf(o.id) !== -1; })
+      .map(function (o) { return o.label; });
+    const model = getModel(carriedModel);
+
+    const box = document.getElementById("quote-carry");
+    const lines = document.getElementById("quote-carry-lines");
+    let html = row("모델", model.name);
+    if (optionLabels.length) html += row("옵션", optionLabels.length + "개");
+    html += row("상품 금액", formatPrice(model.price));
+    lines.innerHTML = html;
+    box.hidden = false;
+
+    const message = document.getElementById("message");
+    message.value =
+      "[관심 상품]\n모델: " + model.name +
+      (optionLabels.length ? "\n선택 옵션: " + optionLabels.join(", ") : "") +
+      "\n\n" + message.value;
   }
 
   function row(label, value) {

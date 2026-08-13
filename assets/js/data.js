@@ -1,8 +1,9 @@
 /* =========================================================
-   사이트 공통 데이터
-   - SITE   : 브랜드/연락처 (여기만 바꾸면 전 페이지 반영)
-   - MODELS : 판매 모델 카탈로그
-   - OPTIONS: 견적 옵션
+   사이트 공통 데이터 · 스토어 유틸
+   - SITE    : 브랜드/연락처 (여기만 바꾸면 전 페이지 반영)
+   - MODELS  : 판매 상품 카탈로그
+   - OPTIONS : 추가 옵션 (상세페이지 옵션 선택 / 견적기 공용)
+   - Cart / Wish : localStorage 기반 장바구니·찜
    가격 단위는 모두 "만원" 입니다.
    ========================================================= */
 
@@ -19,7 +20,18 @@ const SITE = {
   ceo: "대표자명",
 };
 
-/* 모델 카탈로그 --------------------------------------------------------- */
+/* 카테고리 ------------------------------------------------------------- */
+const CATEGORIES = [
+  { key: "studio", label: "스튜디오", icon: "▪" },
+  { key: "oneroom", label: "원룸형", icon: "▭" },
+  { key: "small", label: "소형주택", icon: "⌂" },
+  { key: "loft", label: "복층형", icon: "⌃" },
+  { key: "family", label: "가족형", icon: "⌂⌂" },
+  { key: "duplex", label: "듀플렉스", icon: "◫" },
+  { key: "commercial", label: "상업용", icon: "▤" },
+];
+
+/* 상품 카탈로그 --------------------------------------------------------- */
 const MODELS = [
   {
     id: "nest-6",
@@ -31,10 +43,15 @@ const MODELS = [
     sqm: 19.8,
     rooms: 1,
     baths: 1,
+    listPrice: 4900,
     price: 4200,
-    period: "제작 3주 · 설치 1일",
-    badge: "BEST",
+    rating: 4.9,
+    reviews: 214,
+    sold: 318,
+    badges: ["BEST"],
     popular: true,
+    isNew: false,
+    period: "제작 3주 · 설치 1일",
     summary:
       "주말 농장, 캠핑장, 텃밭 옆 세컨하우스로 가장 많이 선택되는 엔트리 모델입니다. 단일 모듈이라 크레인 1대로 하루 만에 설치가 끝납니다.",
     features: [
@@ -67,10 +84,15 @@ const MODELS = [
     sqm: 29.7,
     rooms: 1,
     baths: 1,
+    listPrice: 6600,
     price: 5900,
-    period: "제작 4주 · 설치 1일",
-    badge: null,
+    rating: 4.7,
+    reviews: 168,
+    sold: 241,
+    badges: [],
     popular: true,
+    isNew: false,
+    period: "제작 4주 · 설치 1일",
     summary:
       "침실과 거실을 하나의 긴 동선으로 풀어낸 원룸형 모델입니다. 관리동, 사무실, 소형 임대 주택으로도 많이 쓰입니다.",
     features: [
@@ -103,10 +125,15 @@ const MODELS = [
     sqm: 49.6,
     rooms: 2,
     baths: 1,
+    listPrice: 9900,
     price: 8900,
-    period: "제작 5주 · 설치 1일",
-    badge: "인기",
+    rating: 4.8,
+    reviews: 302,
+    sold: 407,
+    badges: ["BEST"],
     popular: true,
+    isNew: false,
+    period: "제작 5주 · 설치 1일",
     summary:
       "거실을 가운데 두고 침실 2개를 양쪽으로 배치해 프라이버시를 확보했습니다. 전원주택 첫 집으로 가장 많이 선택되는 크기입니다.",
     features: [
@@ -139,10 +166,15 @@ const MODELS = [
     sqm: 59.5,
     rooms: 2,
     baths: 2,
+    listPrice: 12800,
     price: 11500,
-    period: "제작 6주 · 설치 2일",
-    badge: "NEW",
+    rating: 4.9,
+    reviews: 96,
+    sold: 118,
+    badges: ["NEW"],
     popular: false,
+    isNew: true,
+    period: "제작 6주 · 설치 2일",
     summary:
       "거실 상부를 오픈해 4.2m 층고를 확보하고, 복층에 침실과 서재를 올린 모델입니다. 스테이·펜션 사업자에게 특히 반응이 좋습니다.",
     features: [
@@ -175,10 +207,15 @@ const MODELS = [
     sqm: 82.6,
     rooms: 3,
     baths: 2,
+    listPrice: 17500,
     price: 15800,
-    period: "제작 7주 · 설치 2일",
-    badge: null,
+    rating: 4.8,
+    reviews: 187,
+    sold: 203,
+    badges: ["BEST"],
     popular: true,
+    isNew: false,
+    period: "제작 7주 · 설치 2일",
     summary:
       "방 3개와 화장실 2개, 별도 팬트리와 세탁실까지 갖춘 상시 거주용 모델입니다. 아파트 24평형과 유사한 동선으로 설계했습니다.",
     features: [
@@ -211,10 +248,15 @@ const MODELS = [
     sqm: 112.4,
     rooms: 4,
     baths: 3,
+    listPrice: 23900,
     price: 21900,
-    period: "제작 9주 · 설치 3일",
-    badge: null,
+    rating: 4.6,
+    reviews: 54,
+    sold: 67,
+    badges: [],
     popular: false,
+    isNew: false,
+    period: "제작 9주 · 설치 3일",
     summary:
       "현관을 분리한 2세대 듀플렉스입니다. 부모님과 함께 살거나, 한 세대를 임대·스테이로 운영하는 수익형 구조로 많이 선택합니다.",
     features: [
@@ -247,10 +289,15 @@ const MODELS = [
     sqm: 39.7,
     rooms: 0,
     baths: 1,
+    listPrice: 8400,
     price: 7600,
-    period: "제작 5주 · 설치 1일",
-    badge: null,
+    rating: 4.7,
+    reviews: 73,
+    sold: 91,
+    badges: [],
     popular: false,
+    isNew: false,
+    period: "제작 5주 · 설치 1일",
     summary:
       "전면 통유리와 오픈 플랜으로 구성한 상업용 모델입니다. 카페, 무인매장, 스튜디오, 현장 사무실까지 용도에 맞춰 내부를 비워 드립니다.",
     features: [
@@ -283,10 +330,15 @@ const MODELS = [
     sqm: 26.4,
     rooms: 1,
     baths: 1,
+    listPrice: 5900,
     price: 5200,
-    period: "제작 4주 · 설치 1일",
-    badge: null,
+    rating: 4.9,
+    reviews: 141,
+    sold: 176,
+    badges: ["NEW"],
     popular: false,
+    isNew: true,
+    period: "제작 4주 · 설치 1일",
     summary:
       "숙박 운영을 전제로 설계한 캐빈형 모델입니다. 욕조·야외 데크·프라이빗 창 배치로 스테이 객단가를 올리는 데 초점을 맞췄습니다.",
     features: [
@@ -311,7 +363,7 @@ const MODELS = [
   },
 ];
 
-/* 견적 옵션 ------------------------------------------------------------- */
+/* 추가 옵션 ------------------------------------------------------------- */
 const OPTIONS = [
   { id: "deck", label: "야외 데크 (3평)", price: 480, desc: "방부목 또는 합성목 데크" },
   { id: "attic", label: "다락 추가", price: 950, desc: "수납·취침 공간 약 3평" },
@@ -340,7 +392,41 @@ const REGIONS = [
   { id: "jeju", label: "제주 (선박 운송)", price: 1400 },
 ];
 
-/* 유틸 ------------------------------------------------------------------ */
+/* 고객 후기 ------------------------------------------------------------- */
+const REVIEWS = [
+  { model: "nest-6", name: "김○○", rating: 5, date: "2026.07.28", region: "경기 양평",
+    text: "주말농장 옆에 놓았는데 아침에 크레인 오고 저녁에 짐 넣었습니다. 공사 소음 걱정했던 게 무색했어요. 단열도 생각보다 훨씬 좋습니다." },
+  { model: "court-15", name: "이○○", rating: 5, date: "2026.07.15", region: "충북 제천",
+    text: "견적서에 적힌 금액에서 한 푼도 안 늘었습니다. 전에 다른 곳에서 상담받을 땐 항상 현장 보고 추가라고 했거든요. 이게 제일 만족스럽습니다." },
+  { model: "cabin-8", name: "박○○", rating: 4, date: "2026.06.30", region: "강원 고성",
+    text: "스테이 3동을 한 번에 넣었어요. 인허가가 생각보다 오래 걸렸지만 담당자분이 계속 진행 상황을 알려주셔서 안심됐습니다." },
+  { model: "family-25", name: "최○○", rating: 5, date: "2026.06.12", region: "경남 김해",
+    text: "아이 둘 키우는데 방 3개가 딱 맞습니다. 겨울에 난방비가 아파트 살 때보다 적게 나와서 놀랐어요." },
+  { model: "loft-18", name: "정○○", rating: 5, date: "2026.05.29", region: "제주 서귀포",
+    text: "층고가 높아서 사진보다 실제가 훨씬 넓어 보입니다. 스테이 예약률이 기대 이상이에요." },
+  { model: "shop-12", name: "한○○", rating: 4, date: "2026.05.02", region: "경기 파주",
+    text: "무인 카페로 쓰고 있습니다. 전면 통유리라 밖에서 눈에 잘 띄어요. 전기 증설도 문제없이 처리됐습니다." },
+];
+
+/* 자주 묻는 질문 -------------------------------------------------------- */
+const FAQS = [
+  { q: "모듈러 주택도 정식 건축물로 등록되나요?",
+    a: "네. 건축법상 절차를 동일하게 거쳐 건축물대장에 등재되며, 취득세·재산세 부과 대상입니다. 다만 부지의 지목과 용도지역에 따라 건축 가능 여부가 달라지므로 상담 시 토지 정보를 먼저 확인합니다. 컨테이너를 임시로 놓는 방식(가설건축물)과는 다릅니다." },
+  { q: "표기된 가격에 포함되지 않은 항목은 무엇인가요?",
+    a: "상품 가격은 본체 제작비 기준입니다. 기초공사, 운송·크레인, 상하수도·전기·정화조 인입, 인허가 대행, 토목·조경, 부가세는 별도입니다. 견적 계산기에서 항목별 금액을 확인하실 수 있습니다." },
+  { q: "겨울에 춥지 않나요? 단열은 어떤가요?",
+    a: "벽체 220~260mm, 지붕 260~320mm 글라스울 단열에 3중 유리 시스템창호를 기본 적용합니다. 중부지방 기준 에너지절약설계기준을 충족하며, 전 모델에 바닥난방 또는 온수 판넬 난방이 들어갑니다." },
+  { q: "평면을 바꿀 수 있나요?",
+    a: "창호 위치, 내부 칸막이, 마감재 변경은 추가 비용 없이 가능합니다. 외벽 크기나 구조를 바꾸는 변경은 구조 검토가 필요하며 별도 설계비가 발생합니다." },
+  { q: "나중에 다른 땅으로 옮길 수 있나요?",
+    a: "가능합니다. 배관·전기를 분리하고 크레인으로 들어 올려 새 기초 위에 재설치합니다. 이축 비용은 신축 대비 20~30% 수준이며, 새 부지에서도 인허가 절차는 다시 밟아야 합니다." },
+  { q: "대출이나 할부가 가능한가요?",
+    a: "제휴 금융사를 통한 건축자금 대출과 리스 상품을 안내해 드립니다. 토지 담보 여부, 신용도, 사업자 여부에 따라 조건이 달라지므로 상담 시 개별 안내가 필요합니다." },
+];
+
+/* =========================================================
+   유틸
+   ========================================================= */
 
 /** 만원 단위 숫자를 "1억 2,340만원" 형태로 변환 */
 function formatPrice(manwon) {
@@ -348,11 +434,15 @@ function formatPrice(manwon) {
   if (n >= 10000) {
     const eok = Math.floor(n / 10000);
     const rest = n % 10000;
-    return rest === 0
-      ? `${eok}억원`
-      : `${eok}억 ${rest.toLocaleString("ko-KR")}만원`;
+    return rest === 0 ? `${eok}억원` : `${eok}억 ${rest.toLocaleString("ko-KR")}만원`;
   }
   return `${n.toLocaleString("ko-KR")}만원`;
+}
+
+/** 할인율(%) */
+function discountRate(m) {
+  if (!m.listPrice || m.listPrice <= m.price) return 0;
+  return Math.round((1 - m.price / m.listPrice) * 100);
 }
 
 /** 모델 ID로 조회 */
@@ -360,7 +450,109 @@ function getModel(id) {
   return MODELS.find((m) => m.id === id) || null;
 }
 
-/** 플레이스홀더 이미지 경로 */
+/** 이미지 경로 (실제 사진 교체 시 확장자만 수정) */
 function imgPath(name) {
   return `assets/img/${name}.svg`;
 }
+
+/** 평형으로 모듈(트레일러) 개수 산정 */
+function moduleCount(m) {
+  if (m.pyeong <= 9) return 1;
+  if (m.pyeong <= 18) return 2;
+  if (m.pyeong <= 26) return 3;
+  return 4;
+}
+
+/** 별점을 ★ 문자열로 */
+function starString(rating) {
+  const full = Math.round(rating);
+  return "★★★★★".slice(0, full) + "☆☆☆☆☆".slice(0, 5 - full);
+}
+
+/* ---- localStorage 스토어 (장바구니 / 찜) ---- */
+const Store = {
+  read(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(key)) || fallback;
+    } catch (e) {
+      return fallback;
+    }
+  },
+  write(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {
+      /* 사파리 프라이빗 모드 등 저장 불가 환경은 조용히 무시 */
+    }
+    document.dispatchEvent(new CustomEvent("store:change", { detail: { key: key } }));
+  },
+};
+
+const CART_KEY = "moduhaus_cart";
+const WISH_KEY = "moduhaus_wish";
+
+const Cart = {
+  all() {
+    return Store.read(CART_KEY, []);
+  },
+  count() {
+    return Cart.all().reduce((n, item) => n + item.qty, 0);
+  },
+  /** 같은 모델 + 같은 옵션 조합이면 수량만 증가 */
+  add(modelId, optionIds, qty) {
+    const items = Cart.all();
+    const key = optionIds.slice().sort().join("|");
+    const hit = items.find((i) => i.id === modelId && i.options.slice().sort().join("|") === key);
+    if (hit) hit.qty += qty || 1;
+    else items.push({ id: modelId, options: optionIds || [], qty: qty || 1 });
+    Store.write(CART_KEY, items);
+    return items;
+  },
+  remove(index) {
+    const items = Cart.all();
+    items.splice(index, 1);
+    Store.write(CART_KEY, items);
+  },
+  setQty(index, qty) {
+    const items = Cart.all();
+    if (!items[index]) return;
+    items[index].qty = Math.max(1, Math.min(99, qty));
+    Store.write(CART_KEY, items);
+  },
+  clear() {
+    Store.write(CART_KEY, []);
+  },
+  /** 한 줄(상품+옵션)의 단가 */
+  unitPrice(item) {
+    const m = getModel(item.id);
+    if (!m) return 0;
+    const opt = (item.options || []).reduce((sum, id) => {
+      const o = OPTIONS.find((x) => x.id === id);
+      return sum + (o ? o.price : 0);
+    }, 0);
+    return m.price + opt;
+  },
+  total() {
+    return Cart.all().reduce((sum, i) => sum + Cart.unitPrice(i) * i.qty, 0);
+  },
+};
+
+const Wish = {
+  all() {
+    return Store.read(WISH_KEY, []);
+  },
+  has(id) {
+    return Wish.all().indexOf(id) !== -1;
+  },
+  toggle(id) {
+    const items = Wish.all();
+    const i = items.indexOf(id);
+    if (i === -1) items.push(id);
+    else items.splice(i, 1);
+    Store.write(WISH_KEY, items);
+    return i === -1;
+  },
+  count() {
+    return Wish.all().length;
+  },
+};

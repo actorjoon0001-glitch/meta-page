@@ -29,13 +29,7 @@
 
   let selectedId = MODELS[0].id;
 
-  /** 평형으로 모듈(트레일러) 개수 산정 */
-  function moduleCount(m) {
-    if (m.pyeong <= 9) return 1;
-    if (m.pyeong <= 18) return 2;
-    if (m.pyeong <= 26) return 3;
-    return 4;
-  }
+  /* moduleCount() 는 data.js 의 공용 함수를 사용합니다 */
 
   /* ---- 컨트롤 렌더 ---- */
   picker.innerHTML = MODELS.map(

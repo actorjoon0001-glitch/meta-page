@@ -1,11 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
-<defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" role="img"><defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#e8e2d6"/><stop offset="1" stop-color="#d7cfbe"/>
+  <stop offset="0" stop-color="#cfd8dc"/><stop offset="1" stop-color="#eae3d6"/>
 </linearGradient>
-<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
-<stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
+<radialGradient id="sun" cx="0.78" cy="0.12" r="0.5">
+  <stop offset="0" stop-color="#fff6e3" stop-opacity=".85"/>
+  <stop offset="1" stop-color="#fff6e3" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+  <stop offset="1" stop-color="#000000" stop-opacity=".06"/>
 </linearGradient>
-</defs>
-<rect width="1200" height="900" fill="url(#sky)"/><rect y="648" width="1200" height="252" fill="#d7cfbe"/><rect y="648" width="1200" height="4" fill="#000" opacity=".06"/><circle cx="140" cy="568" r="70" fill="#b4653b" opacity=".13"/><rect x="136" y="568" width="8" height="82" fill="#b4653b" opacity=".18"/><circle cx="1060" cy="584" r="54" fill="#b4653b" opacity=".13"/><rect x="1056" y="584" width="8" height="66" fill="#b4653b" opacity=".18"/><circle cx="990" cy="600" r="38" fill="#b4653b" opacity=".13"/><rect x="986" y="600" width="8" height="50" fill="#b4653b" opacity=".18"/><rect x="220" y="398" width="760" height="250" fill="#f5f2ec"/><rect x="196" y="376" width="808" height="22" fill="#b4653b"/><rect x="220" y="398" width="760" height="250" fill="#000" opacity=".03"/><rect x="260" y="444" width="319" height="150" fill="#2f4739"/><rect x="260" y="444" width="319" height="150" fill="url(#glass)"/><rect x="420" y="444" width="6" height="150" fill="#f5f2ec" opacity=".8"/><rect x="790" y="488" width="86" height="160" fill="#b4653b" opacity=".85"/><rect x="160" y="648" width="880" height="16" fill="#b4653b" opacity=".35"/><text x="1160" y="864" text-anchor="end" font-family="system-ui,sans-serif" font-size="26" font-weight="600" fill="#1b1a17" opacity=".38">NEST6</text></svg>
+<linearGradient id="glassG" x1="0.1" y1="0" x2="0.9" y2="1">
+  <stop offset="0" stop-color="#4a5f63"/>
+  <stop offset="0.45" stop-color="#4a5f63" stop-opacity=".82"/>
+  <stop offset="0.46" stop-color="#ffffff" stop-opacity=".30"/>
+  <stop offset="0.62" stop-color="#ffffff" stop-opacity=".10"/>
+  <stop offset="1" stop-color="#4a5f63" stop-opacity=".92"/>
+</linearGradient>
+<radialGradient id="warm" cx="0.5" cy="0.75" r="0.7">
+  <stop offset="0" stop-color="#ffd9a0" stop-opacity=".55"/>
+  <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="shadowFade" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#2b2a26" stop-opacity=".22"/>
+  <stop offset="1" stop-color="#2b2a26" stop-opacity="0"/>
+</linearGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+  <feGaussianBlur stdDeviation="18"/>
+</filter>
+<filter id="soft2" x="-20%" y="-20%" width="140%" height="140%">
+  <feGaussianBlur stdDeviation="6"/>
+</filter>
+<filter id="grain">
+  <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3"/>
+  <feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs><rect width="1600" height="1200" fill="url(#sky)"/><rect width="1600" height="1200" fill="url(#sun)"/><path d="M0 720 Q 300 650 640 710 T 1600 680 L1600 780 L0 780 Z" fill="#b4653b" opacity=".07"/><path d="M0 752 Q 420 688 900 740 T 1600 720 L1600 780 L0 780 Z" fill="#b4653b" opacity=".10"/><ellipse cx="120" cy="684" rx="46" ry="69" fill="#b4653b" opacity=".13"/><rect x="117" y="684" width="6" height="96" fill="#b4653b" opacity=".16"/><ellipse cx="196" cy="716" rx="34" ry="46" fill="#b4653b" opacity=".13"/><rect x="193" y="716" width="6" height="64" fill="#b4653b" opacity=".16"/><ellipse cx="1420" cy="672" rx="52" ry="78" fill="#b4653b" opacity=".13"/><rect x="1417" y="672" width="6" height="108" fill="#b4653b" opacity=".16"/><ellipse cx="1500" cy="704" rx="38" ry="55" fill="#b4653b" opacity=".13"/><rect x="1497" y="704" width="6" height="76" fill="#b4653b" opacity=".16"/><ellipse cx="1348" cy="722" rx="30" ry="42" fill="#b4653b" opacity=".13"/><rect x="1345" y="722" width="6" height="58" fill="#b4653b" opacity=".16"/><rect y="780" width="1600" height="420" fill="#cdc4b0"/><rect y="780" width="1600" height="420" fill="url(#ground)"/><path d="M130 802 L1110 802 L1430 776 L210 776 Z" fill="#2b2a26" opacity=".16" filter="url(#soft)"/><path d="M1070 494 L1320 548 L1320 764 L1070 794 Z" fill="#ddd6ca"/><path d="M1070 494 L1320 548 L1320 764 L1070 794 Z" fill="#000" opacity=".07"/><rect x="250" y="494" width="820" height="300" fill="#f7f4ee"/><rect x="250" y="724" width="820" height="70" fill="#000" opacity=".035"/><rect x="224" y="468" width="872" height="26" fill="#b4653b"/><path d="M1096 468 L1342 528 L1342 554 L1096 494 Z" fill="#b4653b"/><path d="M1096 468 L1342 528 L1342 554 L1096 494 Z" fill="#000" opacity=".18"/><rect x="224" y="494" width="872" height="14" fill="#000" opacity=".10"/><rect x="306" y="554" width="377" height="170" fill="#4a5f63"/><rect x="306" y="554" width="377" height="170" fill="url(#warm)"/><rect x="306" y="554" width="377" height="170" fill="url(#glassG)"/><rect x="492" y="554" width="6" height="170" fill="#f7f4ee"/><rect x="306" y="554" width="377" height="170" fill="none" stroke="#b4653b" stroke-width="7" opacity=".85"/><rect x="860" y="618" width="96" height="176" fill="#b4653b"/><rect x="860" y="618" width="96" height="176" fill="#000" opacity=".12"/><rect x="938" y="692" width="5" height="28" rx="2" fill="#fff" opacity=".6"/><path d="M1126 566 L1242 590 L1242 698 L1126 680 Z" fill="#4a5f63" opacity=".9"/><path d="M140 794 L1100 794 L1190 846 L60 846 Z" fill="#b4653b" opacity=".30"/><path d="M140 794 L1100 794 L1190 846 L60 846 Z" fill="url(#shadowFade)"/><line x1="277" y1="794" x2="221" y2="846" stroke="#000" stroke-width="2" opacity=".05"/><line x1="414" y1="794" x2="383" y2="846" stroke="#000" stroke-width="2" opacity=".05"/><line x1="551" y1="794" x2="544" y2="846" stroke="#000" stroke-width="2" opacity=".05"/><line x1="689" y1="794" x2="706" y2="846" stroke="#000" stroke-width="2" opacity=".05"/><line x1="826" y1="794" x2="867" y2="846" stroke="#000" stroke-width="2" opacity=".05"/><line x1="963" y1="794" x2="1029" y2="846" stroke="#000" stroke-width="2" opacity=".05"/><ellipse cx="150" cy="1110" rx="190" ry="70" fill="#b4653b" opacity=".10" filter="url(#soft2)"/><ellipse cx="1460" cy="1130" rx="210" ry="66" fill="#b4653b" opacity=".09" filter="url(#soft2)"/><ellipse cx="1310" cy="719" rx="63" ry="93" fill="#b4653b" opacity=".20"/><rect x="1306" y="719" width="8" height="75" fill="#b4653b" opacity=".26"/><ellipse cx="1352" cy="740" rx="45" ry="67" fill="#b4653b" opacity=".20"/><rect x="1348" y="740" width="8" height="54" fill="#b4653b" opacity=".26"/><ellipse cx="1272" cy="746" rx="40" ry="60" fill="#b4653b" opacity=".20"/><rect x="1268" y="746" width="8" height="48" fill="#b4653b" opacity=".26"/><rect width="1600" height="1200" filter="url(#grain)" opacity=".045" style="mix-blend-mode:multiply"/><text x="1548" y="1152" text-anchor="end" font-family="system-ui,sans-serif" font-size="30" font-weight="600" letter-spacing="2" fill="#1b1a17" opacity=".32">NEST6</text></svg>

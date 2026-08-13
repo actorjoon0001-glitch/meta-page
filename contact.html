@@ -10,28 +10,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
-
-<header class="header">
-  <div class="wrap header__inner">
-    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"></span><span data-site="brand">MODUHAUS</span></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
-    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
-      <ul class="nav__list">
-        <li><a class="nav__link" href="index.html">홈</a></li>
-        <li><a class="nav__link" href="models.html">모델</a></li>
-        <li><a class="nav__link" href="estimate.html">견적 계산</a></li>
-        <li><a class="nav__link" href="process.html">시공 절차</a></li>
-        <li><a class="nav__link" href="about.html">회사 소개</a></li>
-        <li><a class="nav__link" href="contact.html">상담 신청</a></li>
-      </ul>
-      <a class="btn btn--primary btn--sm" href="contact.html">무료 상담</a>
-    </nav>
-    <div class="header__cta">
-      <a class="btn btn--ghost btn--sm" href="tel:1600-0000" data-site="phone">1600-0000</a>
-      <a class="btn btn--primary btn--sm" href="contact.html">무료 상담</a>
-    </div>
-  </div>
-</header>
+<div data-chrome-header></div>
 
 <main id="main">
 
@@ -41,14 +20,14 @@
         <ol><li><a href="index.html">홈</a></li><li>상담 신청</li></ol>
       </nav>
       <h1 class="h2">무료 상담 신청</h1>
-      <p class="lead" style="margin-top:12px;max-width:62ch">
+      <p class="lead" style="margin-top:8px;max-width:62ch">
         영업일 기준 1일 내에 담당 매니저가 연락드립니다.
         토지 주소를 함께 적어 주시면 첫 통화에서 설치 가능 여부까지 안내해 드릴 수 있습니다.
       </p>
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="section--tight" style="padding-bottom:60px">
     <div class="wrap estimator">
 
       <div class="est-panel">
@@ -139,8 +118,8 @@
           </div>
 
           <div class="btn-row">
-            <button class="btn btn--primary" type="submit" id="submit-btn">상담 신청하기</button>
-            <a class="btn btn--ghost" href="tel:1600-0000" data-site="phone">전화로 문의</a>
+            <button class="btn btn--primary btn--lg" type="submit" id="submit-btn">상담 신청하기</button>
+            <a class="btn btn--ghost btn--lg" href="tel:1600-0000" data-site="phone">전화로 문의</a>
           </div>
 
           <p class="form-note">
@@ -156,13 +135,13 @@
         <h3>바로 연락드립니다</h3>
         <p class="xsmall" style="color:rgba(255,255,255,.6)">평일 접수 건은 당일, 주말 접수 건은 다음 영업일에 회신합니다.</p>
         <div class="summary__lines">
-          <div class="summary__line"><span>대표번호</span><span><a href="tel:1600-0000" data-site="phone" style="color:#fff">1600-0000</a></span></div>
-          <div class="summary__line"><span>이메일</span><span><a href="mailto:hello@moduhaus.example" data-site="email" style="color:#fff;font-size:13px">hello@moduhaus.example</a></span></div>
-          <div class="summary__line"><span>상담 시간</span><span style="font-size:13px" data-site="hours">평일 09:00–18:00</span></div>
+          <div class="summary__line"><span>대표번호</span><span><a href="tel:1600-0000" data-site="phone" style="color:#fff"></a></span></div>
+          <div class="summary__line"><span>이메일</span><span><a href="mailto:hello@moduhaus.example" data-site="email" style="color:#fff;font-size:12.5px"></a></span></div>
+          <div class="summary__line"><span>상담 시간</span><span style="font-size:12.5px" data-site="hours"></span></div>
         </div>
 
         <div id="quote-carry" hidden>
-          <h3 style="margin-top:22px">전달된 견적</h3>
+          <h3 style="margin-top:20px">전달된 구성</h3>
           <div class="summary__lines" id="quote-carry-lines"></div>
         </div>
 
@@ -178,51 +157,7 @@
 
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer__top">
-      <div>
-        <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"></span><span data-site="brand">MODUHAUS</span></a>
-        <p data-site="tagline">공장에서 짓고, 현장에서 완성하는 집</p>
-        <p style="margin-top:14px"><a href="tel:1600-0000" data-site="phone">1600-0000</a> · <a href="mailto:hello@moduhaus.example" data-site="email">hello@moduhaus.example</a></p>
-      </div>
-      <div>
-        <h4>모델</h4>
-        <ul class="footer__links">
-          <li><a href="models.html?type=studio">스튜디오</a></li>
-          <li><a href="models.html?type=small">소형주택</a></li>
-          <li><a href="models.html?type=family">가족형</a></li>
-          <li><a href="models.html?type=commercial">상업용</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>안내</h4>
-        <ul class="footer__links">
-          <li><a href="process.html">시공 절차</a></li>
-          <li><a href="process.html#faq">자주 묻는 질문</a></li>
-          <li><a href="estimate.html">견적 계산기</a></li>
-          <li><a href="about.html">회사 소개</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>상담</h4>
-        <ul class="footer__links">
-          <li><a href="contact.html">상담 신청</a></li>
-          <li><a href="about.html#showroom">쇼룸 방문 예약</a></li>
-          <li><span data-site="hours">평일 09:00 – 18:00</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <p class="footer__legal">
-        <span data-site="brandKo">모두하우스</span> · 대표 <span data-site="ceo">대표자명</span> · 사업자등록번호 <span data-site="bizNo">000-00-00000</span><br>
-        <span data-site="address">경기도 김포시 모듈로 123</span><br>
-        본 사이트의 가격과 사양은 예시이며 실제 계약 조건과 다를 수 있습니다.
-      </p>
-      <p>© <span data-year></span> <span data-site="brand">MODUHAUS</span>. All rights reserved.</p>
-    </div>
-  </div>
-</footer>
+<div data-chrome-footer></div>
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/main.js"></script>

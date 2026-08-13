@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장바구니 — MODUHAUS</title>
+<meta name="description" content="담아둔 모델과 옵션 구성을 확인하고 그대로 상담을 신청하세요.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b4653b'/><rect x='8' y='10' width='16' height='4' fill='white'/><rect x='8' y='18' width='16' height='4' fill='white'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<div data-chrome-header></div>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <ol><li><a href="index.html">홈</a></li><li>장바구니</li></ol>
+      </nav>
+      <h1 class="h2">장바구니</h1>
+      <p class="lead" style="margin-top:8px">
+        모듈러 주택은 부지 확인 후 계약이 진행됩니다. 여기 담긴 구성 그대로 상담으로 이어집니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="section--tight" style="padding-bottom:60px">
+    <div class="wrap">
+      <div class="cart-layout">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:2px solid var(--ink)">
+            <strong id="cart-count" style="color:var(--ink)">담긴 상품 0개</strong>
+            <button class="btn btn--ghost btn--sm" type="button" id="clear-cart">전체 비우기</button>
+          </div>
+          <div id="cart-items"></div>
+        </div>
+
+        <aside class="order-box" id="order-box"></aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div data-chrome-footer></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+</body>
+</html>
